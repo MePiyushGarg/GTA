@@ -1,0 +1,100 @@
+"""Orchestrator: runs monitor -> highlight -> edit -> SEO -> schedule -> upload.
+Every step is isolated: a failure is logged/alerted and the run carries on."""
+import shutil
+from datetime import timedelta
+
+from agents import editor_agent, highlight_agent, monitor_agent, scheduler_agent, seo_agent, uploader_agent
+from agents.logger_agent import Health
+from utils.common import iso, parse_iso, path, read_json, settings, utcnow, write_json
+
+
+def step(h, errors, name, fn, *a):
+    h.set("WORKING", name)
+    try:
+        return fn(*a)
+    except Exception as e:
+        errors.append(name)
+        h.log(name.split()[0], "ERROR", f"{type(e).__name__}: {e}")
+        h.alert(f"[{settings().get('brand', 'GTA6')}] {name} failed: {type(e).__name__}: {e}")
+        return None
+
+
+def reconcile(clips):
+    items = read_json("state/publish.json", {}).get("items", {})
+    now = utcnow()
+    for c in clips:
+        it = items.get(c["id"], {})
+        if it.get("ig_id") and not c.get("ig_id"):
+            c["ig_id"] = it["ig_id"]
+        due = parse_iso(c["publish_at"]) if c.get("publish_at") else parse_iso(c["created"])
+        if c["status"] in ("scheduled", "live_posted") and due < now - timedelta(hours=1):
+            c["status"] = "published" if (c.get("ig_id") or c.get("yt_id")) else "failed"
+
+
+def main():
+    cfg, h, errors, new = settings(), Health("pipeline"), [], []
+    state = h.data
+    for k in ("processed", "attempts", "live_cursor"):
+        state.setdefault(k, [] if k == "processed" else {})
+    doc = read_json("state/clips.json", {"clips": []})
+    clips = doc["clips"]
+    h.set("WORKING", "starting", force=True)
+    try:
+        reconcile(clips)
+        targets = step(h, errors, "monitor", monitor_agent.run, h, state) or []
+        budget = cfg["max_clips_per_run"]
+        pending = sum(1 for c in clips if c["status"] in ("scheduled", "go_live"))
+        for t in sorted(targets, key=lambda t: not t["is_live"]):  # live streams first
+            if len(new) >= budget or pending + len(new) >= cfg["max_queue"]:
+                break
+            vid = t["video_id"]
+            existing = [(c["start"], c["end"]) for c in clips if c["video_id"] == vid]
+            res = step(h, errors, f"highlight {vid}", highlight_agent.detect, t, cfg, existing,
+                       state["live_cursor"].get(vid, 0), h)
+            if res is None:
+                continue
+            found, cursor = res
+            if t["is_live"]:
+                state["live_cursor"][vid] = cursor
+            rendered = failed = 0
+            for m in found:
+                if len(new) >= budget:
+                    break
+                clip = {"id": f"{vid}_{m['start']}", "video_id": vid, "creator": t["creator"],
+                        "mode": "live" if t["is_live"] else "vod", "created": iso(), "status": "ready", **m}
+                out = step(h, errors, f"edit {clip['id']}", editor_agent.render, clip, t, cfg)
+                if not out:
+                    failed += 1
+                    continue
+                clip.update(out)
+                clip.update(seo_agent.build(clip, t, cfg, h))
+                new.append(clip)
+                rendered += 1
+            if not t["is_live"]:
+                tries = state["attempts"].get(vid, 0) + (1 if failed and not rendered else 0)
+                state["attempts"][vid] = tries
+                if rendered or not failed or tries >= 3:
+                    state["processed"].append(vid)
+
+        step(h, errors, "scheduler", scheduler_agent.schedule, new, clips, cfg, h)
+        for c in new:
+            if c["status"] in ("go_live", "scheduled"):
+                step(h, errors, f"upload {c['id']}", uploader_agent.upload, c, cfg, h)
+            c.pop("file", None)
+            c["transcript"] = c.get("transcript", "")[:300]
+    finally:
+        clips.extend(new)
+        doc["clips"] = clips[-80:]
+        write_json("state/clips.json", doc)
+        today = scheduler_agent.today_local(cfg)
+        state["processed"] = state["processed"][-500:]
+        state["daily"] = {"date": today, "quota": cfg["daily_quota"], "count": sum(
+            1 for c in doc["clips"] if c.get("slot_day") == today and c["status"] in scheduler_agent.COUNTED)}
+        state["last_run"] = iso()
+        h.log("pipeline", "INFO", f"run finished: {len(new)} new clips, {len(errors)} errors")
+        shutil.rmtree(path("build"), ignore_errors=True)
+        h.set("ERROR" if errors else "RUNNING", "", force=True)
+
+
+if __name__ == "__main__":
+    main()
