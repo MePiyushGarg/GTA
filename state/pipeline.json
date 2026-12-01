@@ -1,5 +1,5 @@
 {
-  "status": "WORKING",
+  "status": "RUNNING",
   "logs": [
     {
       "t": "2026-12-01T19:23:39Z",
@@ -96,13 +96,19 @@
       "agent": "monitor",
       "level": "INFO",
       "msg": "0 GTA 6 targets (0 live)"
+    },
+    {
+      "t": "2026-12-01T19:57:14Z",
+      "agent": "pipeline",
+      "level": "INFO",
+      "msg": "run finished: 0 new clips, 0 errors"
     }
   ],
   "processed": [],
   "attempts": {},
   "live_cursor": {},
-  "step": "scheduler",
-  "updated": "2026-12-01T19:57:11Z",
+  "step": "",
+  "updated": "2026-12-01T19:57:14Z",
   "channel_ids": {
     "@CarryMinati": "UCj22tfcQrWG7EMEKS0qLeEg",
     "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
@@ -119,5 +125,5 @@
     "quota": 5,
     "count": 0
   },
-  "last_run": "2026-12-01T19:50:07Z"
+  "last_run": "2026-12-01T19:57:14Z"
 }
