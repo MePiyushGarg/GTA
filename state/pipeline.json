@@ -1,5 +1,5 @@
 {
-  "status": "WORKING",
+  "status": "RUNNING",
   "logs": [
     {
       "t": "2026-12-01T19:23:39Z",
@@ -12,14 +12,28 @@
       "agent": "pipeline",
       "level": "INFO",
       "msg": "run finished: 0 new clips, 0 errors"
+    },
+    {
+      "t": "2026-12-01T19:29:38Z",
+      "agent": "monitor",
+      "level": "INFO",
+      "msg": "0 GTA 6 targets (0 live)"
+    },
+    {
+      "t": "2026-12-01T19:29:38Z",
+      "agent": "pipeline",
+      "level": "INFO",
+      "msg": "run finished: 0 new clips, 0 errors"
     }
   ],
   "processed": [],
   "attempts": {},
   "live_cursor": {},
-  "step": "starting",
-  "updated": "2026-12-01T19:29:35Z",
-  "channel_ids": {},
+  "step": "",
+  "updated": "2026-12-01T19:29:38Z",
+  "channel_ids": {
+    "@CarryMinati": "UCj22tfcQrWG7EMEKS0qLeEg"
+  },
   "ignored": [],
   "live": [],
   "daily": {
@@ -27,5 +41,5 @@
     "quota": 5,
     "count": 0
   },
-  "last_run": "2026-12-01T19:23:39Z"
+  "last_run": "2026-12-01T19:29:38Z"
 }
