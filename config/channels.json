@@ -1,5 +1,5 @@
 {
   "channels": [
-    { "name": "Example Creator", "channel": "@CarryMinati", "active": true }
+    {"channels":[{"name":"Mythpat","channel":"@Mythpat","active":true},{"name":"Techno Gamerz","channel":"@TechnoGamerzOfficial","active":true},{"name":"GamerFleet","channel":"@GamerFleet","active":true},{"name":"Live Insaan","channel":"@LiveInsaan","active":true},{"name":"Raka Zone Gaming","channel":"@RakaZoneGaming","active":true},{"name":"Carry is Live","channel":"@CarryisLive","active":true}]}
   ]
 }
