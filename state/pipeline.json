@@ -60,15 +60,57 @@
       "agent": "pipeline",
       "level": "INFO",
       "msg": "run finished: 0 new clips, 0 errors"
+    },
+    {
+      "t": "2026-12-01T19:55:56Z",
+      "agent": "monitor",
+      "level": "ERROR",
+      "msg": "Techno Gamerz: ERROR: [youtube] whXWL5cEWbI: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectiv"
+    },
+    {
+      "t": "2026-12-01T19:56:14Z",
+      "agent": "monitor",
+      "level": "ERROR",
+      "msg": "GamerFleet: ERROR: [youtube] myfBrWkJnBY: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively"
+    },
+    {
+      "t": "2026-12-01T19:56:33Z",
+      "agent": "monitor",
+      "level": "ERROR",
+      "msg": "Live Insaan: ERROR: [youtube] xie05_Uj7sk: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectivel"
+    },
+    {
+      "t": "2026-12-01T19:56:52Z",
+      "agent": "monitor",
+      "level": "ERROR",
+      "msg": "Raka Zone Gaming: ERROR: [youtube] 5azQy0J10oY: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effec"
+    },
+    {
+      "t": "2026-12-01T19:57:11Z",
+      "agent": "monitor",
+      "level": "ERROR",
+      "msg": "Carry is Live: ERROR: [youtube] zw30FfQruzU: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectiv"
+    },
+    {
+      "t": "2026-12-01T19:57:11Z",
+      "agent": "monitor",
+      "level": "INFO",
+      "msg": "0 GTA 6 targets (0 live)"
     }
   ],
   "processed": [],
   "attempts": {},
   "live_cursor": {},
-  "step": "starting",
-  "updated": "2026-12-01T19:55:35Z",
+  "step": "scheduler",
+  "updated": "2026-12-01T19:57:11Z",
   "channel_ids": {
-    "@CarryMinati": "UCj22tfcQrWG7EMEKS0qLeEg"
+    "@CarryMinati": "UCj22tfcQrWG7EMEKS0qLeEg",
+    "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
+    "@TechnoGamerzOfficial": "UCX8pnu3DYUnx8qy8V_c6oHg",
+    "@GamerFleet": "UCWxcAUWjF3B_S6fFLqOh7Rw",
+    "@LiveInsaan": "UCFwKgzKe-EdTz83r6wzhmOw",
+    "@RakaZoneGaming": "UCRj_BU95SebaRi2FziXEoTg",
+    "@CarryisLive": "UC0IWRLai-BAwci_e9MylNGw"
   },
   "ignored": [],
   "live": [],
