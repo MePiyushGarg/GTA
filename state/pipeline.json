@@ -108,13 +108,31 @@
       "agent": "monitor",
       "level": "INFO",
       "msg": "4 GTA 6 targets (0 live). Ranked: GamerFleet (1441776), Live Insaan (1304798), GamerFleet (912229), CarryisLive (891516)"
+    },
+    {
+      "t": "2026-12-02T04:50:04Z",
+      "agent": "edit",
+      "level": "ERROR",
+      "msg": "DownloadError: ERROR: '/home/runner/work/GTA/GTA/cookies.txt' does not look like a Netscape format cookies file"
+    },
+    {
+      "t": "2026-12-02T04:50:34Z",
+      "agent": "edit",
+      "level": "ERROR",
+      "msg": "DownloadError: ERROR: '/home/runner/work/GTA/GTA/cookies.txt' does not look like a Netscape format cookies file"
+    },
+    {
+      "t": "2026-12-02T04:51:04Z",
+      "agent": "edit",
+      "level": "ERROR",
+      "msg": "DownloadError: ERROR: '/home/runner/work/GTA/GTA/cookies.txt' does not look like a Netscape format cookies file"
     }
   ],
   "processed": [],
   "attempts": {},
   "live_cursor": {},
-  "step": "edit UHYxMVIZdTo_0",
-  "updated": "2026-12-02T04:49:32Z",
+  "step": "edit UHYxMVIZdTo_3515",
+  "updated": "2026-12-02T04:51:04Z",
   "channel_ids": {
     "@CarryMinati": "UCj22tfcQrWG7EMEKS0qLeEg",
     "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
