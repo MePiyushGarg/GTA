@@ -10,6 +10,7 @@ import numpy as np
 import yt_dlp
 
 from utils.common import retry, run, utcnow
+from utils.ytdl import cookie_opts, opts as ydl_opts
 
 BIN = 5  # seconds per scoring bin
 
@@ -33,7 +34,8 @@ def chat_signal(url, start, end, cfg, timeout=240):
     rx, emojis = _hype_regex(cfg["hype_words"]), set(cfg["hype_emojis"])
     try:
         from chat_downloader import ChatDownloader
-        chat = ChatDownloader().get_chat(url, start_time=int(max(start, 0)), end_time=int(end),
+        ck = cookie_opts().get("cookiefile")
+        chat = (ChatDownloader(cookies=ck) if ck else ChatDownloader()).get_chat(url, start_time=int(max(start, 0)), end_time=int(end),
                                          timeout=timeout, message_types=["text_message"])
         for m in chat:
             t, msg = m.get("time_in_seconds"), m.get("message", "") or ""
@@ -56,6 +58,7 @@ def audio_score(url, start, end, live=False):
         opts = {"quiet": True, "no_warnings": True, "format": "bestaudio/best",
                 "outtmpl": os.path.join(d, "a.%(ext)s"), "live_from_start": live,
                 "download_ranges": yt_dlp.utils.download_range_func(None, [(max(start, 0), end)])}
+        opts.update(cookie_opts())
         with yt_dlp.YoutubeDL(opts) as y:
             y.download([url])
         src = glob.glob(os.path.join(d, "a.*"))[0]
@@ -71,6 +74,13 @@ def audio_score(url, start, end, live=False):
     ratio = np.percentile(rms, 98) / base
     spikes = float((rms > 3 * base).mean())
     return float(min(1, (ratio - 1) / 9) * 0.7 + min(1, spikes * 5) * 0.3)
+
+
+@retry(tries=2, delay=5)
+def fetch_heatmap(url):
+    """'Most replayed' graph; needs yt-dlp, so it is only fetched for chosen streams."""
+    with yt_dlp.YoutubeDL(ydl_opts(skip_download=True)) as y:
+        return y.extract_info(url, download=False).get("heatmap") or []
 
 
 def _top(scores, k, gap=12):
@@ -94,7 +104,13 @@ def detect(target, cfg, existing=(), cursor=0, h=None):
     if hi - lo < cfg["clip_min_s"] + 10:
         return [], cursor
     w, url = cfg["weights"], target["url"]
-    heat = heat_bins(target["heatmap"], lo, hi)
+    heatmap = target.get("heatmap") or []
+    if not heatmap and not live:
+        try:
+            heatmap = fetch_heatmap(url)
+        except Exception as e:
+            print("heatmap unavailable:", e, flush=True)
+    heat = heat_bins(heatmap, lo, hi)
     cand_bins = _top(heat, 12) if heat else []
 
     chat, hits, samples = {}, 0, []

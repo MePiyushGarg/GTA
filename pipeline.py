@@ -42,13 +42,16 @@ def main():
     try:
         reconcile(clips)
         targets = step(h, errors, "monitor", monitor_agent.run, h, state) or []
+        ranked = sorted(targets, key=lambda t: (not t["is_live"], -t.get("viewers", 0)))  # most-watched first
         budget = cfg["max_clips_per_run"]
         pending = sum(1 for c in clips if c["status"] in ("scheduled", "go_live"))
-        for t in sorted(targets, key=lambda t: not t["is_live"]):  # live streams first
-            if len(new) >= budget or pending + len(new) >= cfg["max_queue"]:
-                break
+        queues, results = [], {}
+        for t in ranked[: cfg.get("max_streams_per_run", 3)]:
             vid = t["video_id"]
             existing = [(c["start"], c["end"]) for c in clips if c["video_id"] == vid]
+            if not t["is_live"] and len(existing) >= cfg["clips_per_video"]:
+                state["processed"].append(vid)
+                continue
             res = step(h, errors, f"highlight {vid}", highlight_agent.detect, t, cfg, existing,
                        state["live_cursor"].get(vid, 0), h)
             if res is None:
@@ -56,24 +59,33 @@ def main():
             found, cursor = res
             if t["is_live"]:
                 state["live_cursor"][vid] = cursor
-            rendered = failed = 0
-            for m in found:
-                if len(new) >= budget:
-                    break
+            elif not found:
+                state["processed"].append(vid)
+            room = max(cfg["clips_per_video"] - len(existing), 0)
+            queues.append((t, found[:room]))
+            results[vid] = {"live": t["is_live"], "rendered": 0, "failed": 0}
+
+        # take turns: best clip of the most-watched stream, then of the next one, and so on
+        for i in range(max((len(f) for _, f in queues), default=0)):
+            for t, found in queues:
+                if i >= len(found) or len(new) >= budget or pending + len(new) >= cfg["max_queue"]:
+                    continue
+                m, vid = found[i], t["video_id"]
                 clip = {"id": f"{vid}_{m['start']}", "video_id": vid, "creator": t["creator"],
                         "mode": "live" if t["is_live"] else "vod", "created": iso(), "status": "ready", **m}
                 out = step(h, errors, f"edit {clip['id']}", editor_agent.render, clip, t, cfg)
                 if not out:
-                    failed += 1
+                    results[vid]["failed"] += 1
                     continue
                 clip.update(out)
                 clip.update(seo_agent.build(clip, t, cfg, h))
                 new.append(clip)
-                rendered += 1
-            if not t["is_live"]:
-                tries = state["attempts"].get(vid, 0) + (1 if failed and not rendered else 0)
+                results[vid]["rendered"] += 1
+        for vid, r in results.items():
+            if r["failed"] and not r["rendered"] and not r["live"]:
+                tries = state["attempts"].get(vid, 0) + 1
                 state["attempts"][vid] = tries
-                if rendered or not failed or tries >= 3:
+                if tries >= 3:
                     state["processed"].append(vid)
 
         step(h, errors, "scheduler", scheduler_agent.schedule, new, clips, cfg, h)

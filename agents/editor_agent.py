@@ -6,6 +6,7 @@ import os
 import yt_dlp
 
 from utils.common import path, retry, run, settings
+from utils.ytdl import cookie_opts
 
 W, H = 1080, 1920
 
@@ -22,6 +23,7 @@ def download_clip(url, start, end, work, live=False):
         "force_keyframes_at_cuts": True, "live_from_start": live,
         "retries": 5, "fragment_retries": 5,
     }
+    opts.update(cookie_opts())
     with yt_dlp.YoutubeDL(opts) as y:
         y.download([url])
     return os.path.join(work, "raw.mp4")
