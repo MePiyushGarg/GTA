@@ -1,5 +1,5 @@
 {
-  "status": "RUNNING",
+  "status": "WORKING",
   "logs": [
     {
       "t": "2026-12-01T19:23:39Z",
@@ -107,8 +107,8 @@
   "processed": [],
   "attempts": {},
   "live_cursor": {},
-  "step": "",
-  "updated": "2026-12-01T19:57:14Z",
+  "step": "starting",
+  "updated": "2026-12-02T04:48:00Z",
   "channel_ids": {
     "@CarryMinati": "UCj22tfcQrWG7EMEKS0qLeEg",
     "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
