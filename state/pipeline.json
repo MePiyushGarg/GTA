@@ -102,13 +102,19 @@
       "agent": "pipeline",
       "level": "INFO",
       "msg": "run finished: 0 new clips, 0 errors"
+    },
+    {
+      "t": "2026-12-02T04:48:03Z",
+      "agent": "monitor",
+      "level": "INFO",
+      "msg": "4 GTA 6 targets (0 live). Ranked: GamerFleet (1441776), Live Insaan (1304798), GamerFleet (912229), CarryisLive (891516)"
     }
   ],
   "processed": [],
   "attempts": {},
   "live_cursor": {},
-  "step": "starting",
-  "updated": "2026-12-02T04:48:00Z",
+  "step": "edit UHYxMVIZdTo_0",
+  "updated": "2026-12-02T04:49:32Z",
   "channel_ids": {
     "@CarryMinati": "UCj22tfcQrWG7EMEKS0qLeEg",
     "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
@@ -118,7 +124,12 @@
     "@RakaZoneGaming": "UCRj_BU95SebaRi2FziXEoTg",
     "@CarryisLive": "UC0IWRLai-BAwci_e9MylNGw"
   },
-  "ignored": [],
+  "ignored": [
+    "5azQy0J10oY",
+    "rFlmreKVS0c",
+    "whXWL5cEWbI",
+    "zw30FfQruzU"
+  ],
   "live": [],
   "daily": {
     "date": "2026-12-01",
