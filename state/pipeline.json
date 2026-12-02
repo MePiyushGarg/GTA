@@ -180,13 +180,35 @@
       "agent": "edit",
       "level": "ERROR",
       "msg": "DownloadError: ERROR: '/home/runner/work/GTA/GTA/cookies.txt' does not look like a Netscape format cookies file"
+    },
+    {
+      "t": "2026-12-02T04:56:13Z",
+      "agent": "edit",
+      "level": "ERROR",
+      "msg": "DownloadError: ERROR: '/home/runner/work/GTA/GTA/cookies.txt' does not look like a Netscape format cookies file"
+    },
+    {
+      "t": "2026-12-02T04:56:43Z",
+      "agent": "edit",
+      "level": "ERROR",
+      "msg": "DownloadError: ERROR: '/home/runner/work/GTA/GTA/cookies.txt' does not look like a Netscape format cookies file"
+    },
+    {
+      "t": "2026-12-02T04:57:13Z",
+      "agent": "edit",
+      "level": "ERROR",
+      "msg": "DownloadError: ERROR: '/home/runner/work/GTA/GTA/cookies.txt' does not look like a Netscape format cookies file"
     }
   ],
   "processed": [],
-  "attempts": {},
+  "attempts": {
+    "UHYxMVIZdTo": 1,
+    "xie05_Uj7sk": 1,
+    "myfBrWkJnBY": 1
+  },
   "live_cursor": {},
-  "step": "edit UHYxMVIZdTo_14155",
-  "updated": "2026-12-02T04:55:41Z",
+  "step": "scheduler",
+  "updated": "2026-12-02T04:57:13Z",
   "channel_ids": {
     "@CarryMinati": "UCj22tfcQrWG7EMEKS0qLeEg",
     "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
