@@ -378,17 +378,27 @@
       "agent": "edit",
       "level": "ERROR",
       "msg": "RuntimeError: AI review failed, clip skipped: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent"
+    },
+    {
+      "t": "2026-12-02T07:46:34Z",
+      "agent": "edit",
+      "level": "ERROR",
+      "msg": "RuntimeError: AI review failed, clip skipped: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent"
     }
   ],
-  "processed": [],
+  "processed": [
+    "UHYxMVIZdTo",
+    "xie05_Uj7sk",
+    "myfBrWkJnBY"
+  ],
   "attempts": {
-    "UHYxMVIZdTo": 2,
-    "xie05_Uj7sk": 2,
-    "myfBrWkJnBY": 2
+    "UHYxMVIZdTo": 3,
+    "xie05_Uj7sk": 3,
+    "myfBrWkJnBY": 3
   },
   "live_cursor": {},
-  "step": "edit myfBrWkJnBY_16025",
-  "updated": "2026-12-02T07:44:46Z",
+  "step": "scheduler",
+  "updated": "2026-12-02T07:46:34Z",
   "channel_ids": {
     "@CarryMinati": "UCj22tfcQrWG7EMEKS0qLeEg",
     "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
