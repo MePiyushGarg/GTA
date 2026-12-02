@@ -44,21 +44,39 @@ def pick_gemini_model(key):
     return best[1]
 
 
-@retry(tries=3, delay=6)
+class Transient(RuntimeError):
+    """Rate limit / server hiccup: worth retrying."""
+
+
+SAFETY = [{"category": c, "threshold": "BLOCK_NONE"} for c in (
+    "HARM_CATEGORY_HARASSMENT", "HARM_CATEGORY_HATE_SPEECH",
+    "HARM_CATEGORY_SEXUALLY_EXPLICIT", "HARM_CATEGORY_DANGEROUS_CONTENT")]
+
+
+@retry(tries=3, delay=15, exceptions=(Transient, requests.RequestException))
 def gemini_generate(parts, cfg):
     key = env("LLM_API_KEY")
     model = cfg["llm"]["model"]
 
     def post(m):
         return requests.post(f"{GEMINI}/{m}:generateContent", headers={"x-goog-api-key": key}, timeout=120,
-                             json={"contents": [{"parts": parts}],
-                                   "generationConfig": {"responseMimeType": "application/json", "temperature": 0.4}})
+                             json={"contents": [{"parts": parts}], "safetySettings": SAFETY,
+                                   "generationConfig": {"responseMimeType": "application/json",
+                                                        "temperature": 0.4, "maxOutputTokens": 8192}})
 
     r = post(pick_gemini_model(key) if model == "auto" else model)
     if r.status_code == 404:  # configured model was retired: switch to the newest one
         r = post(pick_gemini_model(key))
-    r.raise_for_status()
-    return r.json()["candidates"][0]["content"]["parts"][0]["text"]
+    if r.status_code == 429 or r.status_code >= 500:
+        raise Transient(f"Gemini HTTP {r.status_code}: {r.text[:200]}")
+    if r.status_code >= 400:
+        raise RuntimeError(f"Gemini HTTP {r.status_code}: {r.text[:250]}")
+    data = r.json()
+    cand = (data.get("candidates") or [None])[0]
+    if not cand or not (cand.get("content") or {}).get("parts"):
+        raise RuntimeError(f"Gemini returned no content (finish: {cand and cand.get('finishReason')}, "
+                           f"feedback: {data.get('promptFeedback')})")
+    return cand["content"]["parts"][0]["text"]
 
 
 def call_llm(prompt, cfg):
@@ -96,7 +114,10 @@ def analyze(clip, target, cfg, wav, frames, dur):
     parts += [{"inline_data": {"mime_type": "image/jpeg", "data": _b64(f)}} for f in frames]
     parts.append({"text": prompt})
     raw = gemini_generate(parts, cfg)
-    data = json.loads(re.sub(r"^```(?:json)?|```$", "", raw.strip()).strip())
+    try:
+        data = json.loads(re.sub(r"^```(?:json)?|```$", "", raw.strip()).strip())
+    except ValueError:
+        raise RuntimeError(f"unreadable AI reply: {raw[:150]!r}")
     if isinstance(data, list):
         data = data[0]
     data["score"] = float(data.get("score", 0))

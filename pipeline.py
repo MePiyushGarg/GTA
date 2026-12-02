@@ -132,7 +132,7 @@ def main():
         today = scheduler_agent.today_local(cfg)
         state["processed"] = state["processed"][-500:]
         state["rejected"] = dict(list(state.get("rejected", {}).items())[-60:])
-        state["daily"] = {"date": today, "quota": cfg["daily_quota"], "count": sum(
+        state["daily"] = {"date": today, "quota": cfg.get("daily_quota") or None, "count": sum(
             1 for c in doc["clips"] if c.get("slot_day") == today and c["status"] in scheduler_agent.COUNTED)}
         state["last_run"] = iso()
         h.log("pipeline", "INFO", f"run finished: {len(new)} new clips, {len(errors)} errors")

@@ -40,20 +40,24 @@ def day_weights(h=None):
 
 def slots(cfg, weights):
     tz, now, today, out = ZoneInfo(cfg["timezone"]), utcnow(), today_local(cfg), []
+    peaks = set(cfg["peak_hours_local"])
+    hours = sorted(peaks | set(cfg.get("slot_hours_local") or []))
     for d in range(5):
         day = (now.astimezone(tz) + timedelta(days=d)).date()
-        for hr in cfg["peak_hours_local"]:
-            peak = datetime.combine(day, time(hr), tzinfo=tz)
-            at = (peak - timedelta(minutes=cfg["lead_minutes"])).astimezone(timezone.utc)
+        for hr in hours:
+            slot = datetime.combine(day, time(hr), tzinfo=tz)
+            at = (slot - timedelta(minutes=cfg["lead_minutes"])).astimezone(timezone.utc)
             if at > now + timedelta(minutes=20):  # YouTube needs a future publishAt
-                out.append({"day": day.isoformat(), "at": at})
+                out.append({"day": day.isoformat(), "at": at, "peak": hr in peaks})
+    out.sort(key=lambda s: (s["day"], not s["peak"], s["at"]))  # earliest day first, peak hours first within a day
     if weights:  # today first, then the best-performing weekdays
-        out.sort(key=lambda s: (s["day"] != today, 0 if s["day"] == today else -weights.get(date.fromisoformat(s["day"]).weekday(), 0.5), s["at"]))
+        out.sort(key=lambda s: (s["day"] != today, 0 if s["day"] == today else -weights.get(date.fromisoformat(s["day"]).weekday(), 0.5),
+                                not s["peak"], s["at"]))
     return out
 
 
 def schedule(new, clips, cfg, h=None):
-    quota, today = cfg["daily_quota"], today_local(cfg)
+    quota, today = cfg.get("daily_quota") or None, today_local(cfg)  # None = no daily cap
     used, taken = {}, set()
     for c in clips:
         if c.get("slot_day") and c["status"] in COUNTED:
@@ -63,7 +67,7 @@ def schedule(new, clips, cfg, h=None):
     sl = slots(cfg, day_weights(h)) if any(c["mode"] == "vod" for c in new) else []
     for c in new:
         if c["mode"] == "live":  # Mode A: ride the hype, post immediately
-            if used.get(today, 0) >= quota:
+            if quota and used.get(today, 0) >= quota:
                 c["status"] = "skipped_quota"
                 continue
             c.update(status="go_live", slot_day=today, publish_at=None)
@@ -72,7 +76,7 @@ def schedule(new, clips, cfg, h=None):
         c["status"] = "skipped_quota"  # Mode B: next free slot, 15 min before the peak
         for s in sl:
             at = iso(s["at"])
-            if at in taken or used.get(s["day"], 0) >= quota:
+            if at in taken or (quota and used.get(s["day"], 0) >= quota):
                 continue
             c.update(status="scheduled", slot_day=s["day"], publish_at=at)
             taken.add(at)
