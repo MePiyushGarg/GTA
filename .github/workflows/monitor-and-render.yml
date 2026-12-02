@@ -5,7 +5,6 @@ on:
     - cron: "*/20 * * * *"
   workflow_dispatch:
 
-# one pipeline run at a time; never cancel a run that is rendering/uploading
 concurrency:
   group: gta6-pipeline
   cancel-in-progress: false
@@ -15,7 +14,6 @@ permissions:
 
 jobs:
   pipeline:
-    # The dashboard Stop button sets the repo variable PIPELINE_ENABLED=false
     if: ${{ github.event_name == 'workflow_dispatch' || vars.PIPELINE_ENABLED != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 55
@@ -25,6 +23,9 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
       - name: System packages
         run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
       - name: Python packages
@@ -34,6 +35,11 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: whisper-base
+      - name: YouTube cookies
+        env:
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
+        run: |
+          if [ -n "$YT_COOKIES" ]; then printf '%s\n' "$YT_COOKIES" > cookies.txt; fi
       - name: Run pipeline
         run: python pipeline.py
         env:
@@ -47,3 +53,4 @@ jobs:
           ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          
