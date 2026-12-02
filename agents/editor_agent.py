@@ -128,14 +128,63 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     return bool(lines)
 
 
-def render(clip, target, cfg, root="build"):
-    """Returns {'file', 'transcript'}. Raises on failure (caller isolates it)."""
+def probe_duration(video):
+    return float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video]).strip())
+
+
+def fetch(clip, target, root="build"):
+    """Download only this clip's segment. Returns the work folder."""
     work = path(root, clip["id"])
     os.makedirs(work, exist_ok=True)
-    raw = download_clip(target["url"], clip["start"], clip["end"], work, target["is_live"])
+    download_clip(target["url"], clip["start"], clip["end"], work, target["is_live"])
+    return work
+
+
+def extract_media(work):
+    """16 kHz mono wav + 3 small frames for the AI reviewer. Returns (wav, frames, duration)."""
+    raw = os.path.join(work, "raw.mp4")
+    dur = probe_duration(raw)
+    wav = os.path.join(work, "a.wav")
+    run(["ffmpeg", "-y", "-i", raw, "-ac", "1", "-ar", "16000", wav], timeout=300)
+    frames = []
+    for i, f in enumerate((0.2, 0.5, 0.8)):
+        out = os.path.join(work, f"f{i}.jpg")
+        run(["ffmpeg", "-y", "-ss", f"{dur * f:.2f}", "-i", raw, "-frames:v", "1", "-vf", "scale=480:-2", out])
+        frames.append(out)
+    return wav, frames, dur
+
+
+def phrases_to_words(phrases):
+    """AI subtitle phrases -> per-word timings (spread by word length) for the caption animation."""
+    words = []
+    for p in phrases or []:
+        try:
+            toks, s, e = str(p.get("text", "")).split(), float(p["start"]), float(p["end"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if not toks or e <= s:
+            continue
+        total, t0 = sum(len(t) for t in toks) or 1, s
+        for t in toks:
+            d = (e - s) * len(t) / total
+            words.append((t, t0, t0 + d))
+            t0 += d
+    return words
+
+
+def render_final(clip, target, cfg, work, words, ss=0.0, length=None):
+    """9:16 render of raw.mp4 from second `ss` for `length` seconds, with captions + credit.
+    `words` are (word, start, end) in raw-clip time. Returns {'file', 'transcript'}."""
+    raw = os.path.join(work, "raw.mp4")
     sw, sh, fps = probe(raw)
-    words = transcribe(raw, cfg)
-    has_subs = make_ass(words, os.path.join(work, "subs.ass"), cfg) if words else False
+    total = probe_duration(raw)
+    length = max(min(length or (total - ss), cfg["clip_max_s"], total - ss), 5.0)
+    sub_words = []
+    for w, a, b in words:
+        a, b = a - ss, b - ss
+        if b > 0.05 and a < length:
+            sub_words.append((w, max(a, 0.0), min(b, length)))
+    has_subs = make_ass(sub_words, os.path.join(work, "subs.ass"), cfg) if sub_words else False
     with open(os.path.join(work, "credit.txt"), "w", encoding="utf-8") as f:
         f.write(f"Credit: @{target['creator']}")
 
@@ -151,15 +200,21 @@ def render(clip, target, cfg, root="build"):
         f"drawtext=fontfile={cfg['font_file']}:textfile=credit.txt:fontsize=36:fontcolor=white:"
         "borderw=3:bordercolor=black@0.9:x=40:y=120[v]")
     out = os.path.join(work, "final.mp4")
-    cmd = ["ffmpeg", "-y", "-i", "raw.mp4", "-filter_complex", base + ";" + tail, "-map", "[v]", "-map", "0:a?",
-           "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-           "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-t", str(cfg["clip_max_s"])]
+    cmd = ["ffmpeg", "-y", "-ss", f"{ss:.2f}", "-i", "raw.mp4", "-filter_complex", base + ";" + tail,
+           "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-t", f"{length:.2f}"]
     if fps > 60:
         cmd += ["-r", "60"]
     run(cmd + ["final.mp4"], timeout=900, cwd=work)
-    for junk in ("raw.mp4", "raw.wav"):
+    for junk in ("raw.mp4", "raw.wav", "a.wav", "f0.jpg", "f1.jpg", "f2.jpg"):
         try:
             os.remove(os.path.join(work, junk))
         except OSError:
             pass
-    return {"file": out, "transcript": " ".join(w[0] for w in words)[:1500]}
+    return {"file": out, "transcript": " ".join(w[0] for w in words)[:1500], "length": round(length, 1)}
+
+
+def render(clip, target, cfg, root="build"):
+    """Old one-step path (Whisper captions, no AI review). Kept as a fallback."""
+    work = fetch(clip, target, root)
+    return render_final(clip, target, cfg, work, transcribe(os.path.join(work, "raw.mp4"), cfg))
