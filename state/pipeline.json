@@ -318,6 +318,12 @@
       "agent": "seo",
       "level": "WARN",
       "msg": "LLM failed, using template: 404 Client Error: Not Found for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+    },
+    {
+      "t": "2026-12-02T06:12:30Z",
+      "agent": "seo",
+      "level": "WARN",
+      "msg": "LLM failed, using template: 404 Client Error: Not Found for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
     }
   ],
   "processed": [],
@@ -327,8 +333,8 @@
     "myfBrWkJnBY": 2
   },
   "live_cursor": {},
-  "step": "edit xie05_Uj7sk_2045",
-  "updated": "2026-12-02T06:10:40Z",
+  "step": "edit myfBrWkJnBY_5320",
+  "updated": "2026-12-02T06:12:30Z",
   "channel_ids": {
     "@CarryMinati": "UCj22tfcQrWG7EMEKS0qLeEg",
     "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
