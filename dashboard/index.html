@@ -182,7 +182,7 @@ function App(){
   const toggle=()=>act(async()=>{if(d.enabled)await api.current.setEnabled(false);else{await api.current.setEnabled(true);await api.current.dispatch(d.branch)}},d.enabled?'Pipeline paused. A run in progress will finish.':'Pipeline started');
   const runNow=()=>act(()=>api.current.dispatch(d.branch),'Run requested');
 
-  const daily=d.p.daily||{count:0,quota:5};
+  const daily=d.p.daily||{count:0,quota:null};
   const queue=d.clips.filter(c=>['scheduled','go_live','live_posted'].includes(c.status)).sort((a,b)=>(a.publish_at||'')<(b.publish_at||'')?-1:1);
   const published=d.clips.filter(c=>c.status==='published');
   const allLogs=[...(d.p.logs||[]),...(d.pub.logs||[])].sort((a,b)=>a.t<b.t?1:-1);
@@ -221,7 +221,7 @@ function App(){
       <//>
 
       <div class="grid grid-cols-2 gap-3">
-        <${Kpi} label="Posted today" value=${html`${daily.count}<span class="text-mute text-base font-normal"> / ${daily.quota}</span>`} bar=${daily.count/daily.quota*100}/>
+        <${Kpi} label="Posted today" value=${daily.quota?html`${daily.count}<span class="text-mute text-base font-normal"> / ${daily.quota}</span>`:daily.count} bar=${daily.quota?daily.count/daily.quota*100:null} hint=${daily.quota?null:'No daily cap'}/>
         <${Kpi} label="In queue" value=${queue.length} hint="Waiting to publish"/>
         <${Kpi} label="Published" value=${published.length} hint="Recent history"/>
         <${Kpi} label="Issues, 24 h" value=${errCount} hint=${errCount?'Errors logged':'No errors'}/>
