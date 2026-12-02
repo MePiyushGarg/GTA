@@ -360,6 +360,12 @@
       "agent": "edit",
       "level": "ERROR",
       "msg": "RuntimeError: AI review failed, clip skipped: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=120)"
+    },
+    {
+      "t": "2026-12-02T07:38:53Z",
+      "agent": "edit",
+      "level": "ERROR",
+      "msg": "RuntimeError: AI review failed, clip skipped: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent"
     }
   ],
   "processed": [],
@@ -369,8 +375,8 @@
     "myfBrWkJnBY": 2
   },
   "live_cursor": {},
-  "step": "edit myfBrWkJnBY_2645",
-  "updated": "2026-12-02T07:34:44Z",
+  "step": "edit UHYxMVIZdTo_17700",
+  "updated": "2026-12-02T07:38:53Z",
   "channel_ids": {
     "@CarryMinati": "UCj22tfcQrWG7EMEKS0qLeEg",
     "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
