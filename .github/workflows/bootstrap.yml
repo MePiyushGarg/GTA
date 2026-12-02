@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   bootstrap:
@@ -13,6 +13,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          persist-credentials: false
           fetch-depth: 0
 
       - name: Extract upgraded project
@@ -1168,83 +1169,4 @@ jobs:
           ZV9fL2xvZ2dlcl9hZ2VudC5jcHl0aG9uLTMxMy5weWNVVAUAAxwbEGt1eAsAAQQAAAAABOkDAABQSwECHgMUAAAACACOaoJdEp2c
           lcAPAADQGgAASwAYAAAAAAAAAAAApIG/XwAAY2hhb3Mtb2YtZ3RhNi1hdXRvbWF0aW9uL2FnZW50cy9fX3B5Y2FjaGVfXy9zY2hl
           ZHVsZXJfYWdlbnQuY3B5dGhvbi0zMTMucHljVVQFAAMcGxBrdXgLAAEEAAAAAATpAwAAUEsBAh4DFAAAAAgAjmqCXXbF8qOTHAAA
-          XTEAAEsAGAAAAAAAAAAAAKSBBHAAAGNoYW9zLW9mLWd0YTYtYXV0b21hdGlvbi9hZ2VudHMvX19weWNhY2hlX18vaGlnaGxpZ2h0
-          X2FnZW50LmNweXRob24tMzEzLnB5Y1VUBQADHBsQa3V4CwABBAAAAAAE6QMAAFBLAQIeAxQAAAAIAI5qgl3lpQ6afw4AAJ4YAABK
-          ABgAAAAAAAAAAACkgRyNAABjaGFvcy1vZi1ndGE2LWF1dG9tYXRpb24vYWdlbnRzL19fcHljYWNoZV9fL3VwbG9hZGVyX2FnZW50
-          LmNweXRob24tMzEzLnB5Y1VUBQADHBsQa3V4CwABBAAAAAAE6QMAAFBLAQIeAxQAAAAIAI5qgl1f8McB6w0AAHEWAABFABgAAAAA
-          AAAAAACkgR+cAABjaGFvcy1vZi1ndGE2LWF1dG9tYXRpb24vYWdlbnRzL19fcHljYWNoZV9fL3Nlb19hZ2VudC5jcHl0aG9uLTMx
-          My5weWNVVAUAAxwbEGt1eAsAAQQAAAAABOkDAABQSwECHgMUAAAACACOaoJdDTbHscMWAAAiKgAASQAYAAAAAAAAAAAApIGJqgAA
-          Y2hhb3Mtb2YtZ3RhNi1hdXRvbWF0aW9uL2FnZW50cy9fX3B5Y2FjaGVfXy9tb25pdG9yX2FnZW50LmNweXRob24tMzEzLnB5Y1VU
-          BQADHBsQa3V4CwABBAAAAAAE6QMAAFBLAQIeAxQAAAAIAI5qgl3ut1SPVQAAAHMAAABEABgAAAAAAAAAAACkgc/BAABjaGFvcy1v
-          Zi1ndGE2LWF1dG9tYXRpb24vYWdlbnRzL19fcHljYWNoZV9fL19faW5pdF9fLmNweXRob24tMzEzLnB5Y1VUBQADHBsQa3V4CwAB
-          BAAAAAAE6QMAAFBLAQIeAxQAAAAIAI5qgl0V3LfI9hsAADQxAABIABgAAAAAAAAAAACkgaLCAABjaGFvcy1vZi1ndGE2LWF1dG9t
-          YXRpb24vYWdlbnRzL19fcHljYWNoZV9fL2VkaXRvcl9hZ2VudC5jcHl0aG9uLTMxMy5weWNVVAUAAxwbEGt1eAsAAQQAAAAABOkD
-          AABQSwECHgMUAAAACABraoJdAUvJrRkJAADdGQAAMAAYAAAAAAABAAAApIEa3wAAY2hhb3Mtb2YtZ3RhNi1hdXRvbWF0aW9uL2Fn
-          ZW50cy9tb25pdG9yX2FnZW50LnB5VVQFAAPaGhBrdXgLAAEEAAAAAATpAwAAUEsBAh4DFAAAAAgAa2qCXRO7Lrk8DAAADBwAAC8A
-          GAAAAAAAAQAAAKSBnegAAGNoYW9zLW9mLWd0YTYtYXV0b21hdGlvbi9hZ2VudHMvZWRpdG9yX2FnZW50LnB5VVQFAAPaGhBrdXgL
-          AAEEAAAAAATpAwAAUEsBAh4DFAAAAAgAYjyBXZyxtjP2CQAAIRgAADIAGAAAAAAAAQAAAKSBQvUAAGNoYW9zLW9mLWd0YTYtYXV0
-          b21hdGlvbi9hZ2VudHMvaGlnaGxpZ2h0X2FnZW50LnB5VVQFAAOoeA5rdXgLAAEEAAAAAATpAwAAUEsBAh4DCgAAAAAAjmqCXQAA
-          AAAAAAAAAAAAACUAGAAAAAAAAAAQAO1FpP8AAGNoYW9zLW9mLWd0YTYtYXV0b21hdGlvbi9fX3B5Y2FjaGVfXy9VVAUAAxwbEGt1
-          eAsAAQQAAAAABOkDAABQSwECHgMUAAAACACOaoJdApIYMosTAADFIwAAPQAYAAAAAAAAAAAApIEDAAEAY2hhb3Mtb2YtZ3RhNi1h
-          dXRvbWF0aW9uL19fcHljYWNoZV9fL3BpcGVsaW5lLmNweXRob24tMzEzLnB5Y1VUBQADHBsQa3V4CwABBAAAAAAE6QMAAFBLAQIe
-          AxQAAAAIAI5qgl2lYiK/1goAAAcTAAA+ABgAAAAAAAAAAACkgQUUAQBjaGFvcy1vZi1ndGE2LWF1dG9tYXRpb24vX19weWNhY2hl
-          X18vcHVibGlzaGVyLmNweXRob24tMzEzLnB5Y1VUBQADHBsQa3V4CwABBAAAAAAE6QMAAFBLAQIeAwoAAAAAAGtqgl0AAAAAAAAA
-          AAAAAAAfABgAAAAAAAAAEADtRVMfAQBjaGFvcy1vZi1ndGE2LWF1dG9tYXRpb24vdXRpbHMvVVQFAAPaGhBrdXgLAAEEAAAAAATp
-          AwAAUEsBAh4DFAAAAAgAYjyBXdAZV8U1AQAAfgIAACgAGAAAAAAAAQAAAKSBrB8BAGNoYW9zLW9mLWd0YTYtYXV0b21hdGlvbi91
-          dGlscy9nb29nbGUucHlVVAUAA6h4Dmt1eAsAAQQAAAAABOkDAABQSwECHgMKAAAAAABiPIFdAAAAAAAAAAAAAAAAKgAYAAAAAAAA
-          AAAApIFDIQEAY2hhb3Mtb2YtZ3RhNi1hdXRvbWF0aW9uL3V0aWxzL19faW5pdF9fLnB5VVQFAAOoeA5rdXgLAAEEAAAAAATpAwAA
-          UEsBAh4DCgAAAAAAjmqCXQAAAAAAAAAAAAAAACsAGAAAAAAAAAAQAO1FpyEBAGNoYW9zLW9mLWd0YTYtYXV0b21hdGlvbi91dGls
-          cy9fX3B5Y2FjaGVfXy9VVAUAAxwbEGt1eAsAAQQAAAAABOkDAABQSwECHgMUAAAACACOaoJdlk7oXtAEAADiBwAAQgAYAAAAAAAA
-          AAAApIEMIgEAY2hhb3Mtb2YtZ3RhNi1hdXRvbWF0aW9uL3V0aWxzL19fcHljYWNoZV9fL3N0b3JhZ2UuY3B5dGhvbi0zMTMucHlj
-          VVQFAAMcGxBrdXgLAAEEAAAAAATpAwAAUEsBAh4DFAAAAAgAjmqCXVLff1kQCgAA5BEAAEEAGAAAAAAAAAAAAKSBWCcBAGNoYW9z
-          LW9mLWd0YTYtYXV0b21hdGlvbi91dGlscy9fX3B5Y2FjaGVfXy9jb21tb24uY3B5dGhvbi0zMTMucHljVVQFAAMcGxBrdXgLAAEE
-          AAAAAATpAwAAUEsBAh4DFAAAAAgAjmqCXexNaLwyAgAAhgMAAEEAGAAAAAAAAAAAAKSB4zEBAGNoYW9zLW9mLWd0YTYtYXV0b21h
-          dGlvbi91dGlscy9fX3B5Y2FjaGVfXy9nb29nbGUuY3B5dGhvbi0zMTMucHljVVQFAAMcGxBrdXgLAAEEAAAAAATpAwAAUEsBAh4D
-          FAAAAAgAjmqCXcmeCQVUAAAAcgAAAEMAGAAAAAAAAAAAAKSBkDQBAGNoYW9zLW9mLWd0YTYtYXV0b21hdGlvbi91dGlscy9fX3B5
-          Y2FjaGVfXy9fX2luaXRfXy5jcHl0aG9uLTMxMy5weWNVVAUAAxwbEGt1eAsAAQQAAAAABOkDAABQSwECHgMUAAAACABiPIFdWCgn
-          z0gDAABwBwAAKAAYAAAAAAABAAAApIFhNQEAY2hhb3Mtb2YtZ3RhNi1hdXRvbWF0aW9uL3V0aWxzL2NvbW1vbi5weVVUBQADqHgO
-          a3V4CwABBAAAAAAE6QMAAFBLAQIeAxQAAAAIAGI8gV1XKbdxIgIAADEEAAApABgAAAAAAAEAAACkgQs5AQBjaGFvcy1vZi1ndGE2
-          LWF1dG9tYXRpb24vdXRpbHMvc3RvcmFnZS5weVVUBQADqHgOa3V4CwABBAAAAAAE6QMAAFBLAQIeAxQAAAAIAGtqgl3VQxA2uwcA
-          ABQVAAAkABgAAAAAAAEAAACkgZA7AQBjaGFvcy1vZi1ndGE2LWF1dG9tYXRpb24vcGlwZWxpbmUucHlVVAUAA9oaEGt1eAsAAQQA
-          AAAABOkDAABQSwECHgMKAAAAAABiPIFdvQyNIhoAAAAaAAAAIwAYAAAAAAABAAAApIGpQwEAY2hhb3Mtb2YtZ3RhNi1hdXRvbWF0
-          aW9uLy5naXRpZ25vcmVVVAUAA6h4Dmt1eAsAAQQAAAAABOkDAABQSwUGAAAAADMAMwDHFwAAIEQBAAAA
-          CHAOS_GTA6_ZIP_B64
-          base64 --decode /tmp/chaos-of-gta6-upgraded.b64 > /tmp/chaos-of-gta6-upgraded.zip
-          python - <<'PY'
-          import os
-          import shutil
-          import zipfile
-
-          archive = "/tmp/chaos-of-gta6-upgraded.zip"
-          target = os.getcwd()
-          with zipfile.ZipFile(archive) as zf:
-              root = "chaos-of-gta6-automation/"
-              for member in zf.infolist():
-                  name = member.filename
-                  if not name.startswith(root):
-                      continue
-                  relative = name[len(root):]
-                  if not relative or "__pycache__" in relative.split("/"):
-                      continue
-                  destination = os.path.join(target, relative)
-                  if member.is_dir():
-                      os.makedirs(destination, exist_ok=True)
-                      continue
-                  os.makedirs(os.path.dirname(destination), exist_ok=True)
-                  with zf.open(member) as source, open(destination, "wb") as dest:
-                      shutil.copyfileobj(source, dest)
-          PY
-
-      - name: Commit project files
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then
-            echo "No project changes to commit."
-          else
-            git commit -m "Bootstrap Chaos of GTA 6 project"
-            git push
-          fi
+          XTEAAEsAGAAAAAAAAAAAAKSBBHAAAGNoYW9zLW9mLWd0YTYtYXV0b21hdGlvbi9hZ2VudHMvX19weWNhY2hlX18vaGlnaGxpZ2
