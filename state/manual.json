@@ -48,8 +48,14 @@
       "agent": "manual",
       "level": "ERROR",
       "msg": "RUglDhbZ7S4_10475: DownloadError: ERROR: [youtube] RUglDhbZ7S4: Requested format is not available. Use --list-formats for a list of available formats"
+    },
+    {
+      "t": "2026-12-03T04:01:33Z",
+      "agent": "manual",
+      "level": "ERROR",
+      "msg": "RUglDhbZ7S4_12575: DownloadError: ERROR: [youtube] RUglDhbZ7S4: Requested format is not available. Use --list-formats for a list of available formats"
     }
   ],
-  "step": "building preview 7 of 8",
-  "updated": "2026-12-03T03:59:51Z"
+  "step": "building preview 8 of 8",
+  "updated": "2026-12-03T04:01:33Z"
 }
