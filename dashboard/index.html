@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0f19">
+<title>Chaos of GTA 6 · Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={theme:{extend:{colors:{bg:'#0b0f19',panel:'#111827',line:'#1f2937',soft:'#172033',ink:'#e5e7eb',mute:'#9ca3af',accent:'#6366f1',ok:'#22c55e',warn:'#f59e0b',bad:'#ef4444',info:'#38bdf8'},fontFamily:{sans:['Inter','system-ui','sans-serif']}}}}</script>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<style>
+ html,body{background:#0b0f19;color:#e5e7eb;font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+ .num{font-variant-numeric:tabular-nums}
+ .btn{min-height:44px;border-radius:10px;padding:0 16px;font-weight:600;font-size:14px;transition:background .15s,opacity .15s}
+ .btn:disabled{opacity:.45}
+ :focus-visible{outline:2px solid #6366f1;outline-offset:2px}
+ @media (prefers-reduced-motion:no-preference){.pulse{animation:p 1.5s ease-in-out infinite}@keyframes p{50%{opacity:.35}}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const {useState,useEffect,useCallback,useRef}=React;
+const html=htm.bind(React.createElement);
+const LS='gta6dash', MAXCH=10;
+const b64d=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
+const b64e=s=>btoa(unescape(encodeURIComponent(s)));
+
+function gh(cfg){
+  const base=`https://api.github.com/repos/${cfg.repo}`;
+  const hd={Authorization:`Bearer ${cfg.token}`,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+  const call=async(p,o={})=>{
+    const r=await fetch(p.startsWith('http')?p:base+p,{cache:'no-store',...o,headers:hd});
+    if(!r.ok&&r.status!==404){throw new Error(`${r.status}: ${(await r.text()).slice(0,140)}`)}
+    return r;
+  };
+  return{
+    async repo(){return (await call('')).json()},
+    async file(path){const r=await call(`/contents/${path}`);if(r.status===404)return null;const d=await r.json();return{data:JSON.parse(b64d(d.content)),sha:d.sha}},
+    async save(path,obj,sha,msg,branch){await call(`/contents/${path}`,{method:'PUT',body:JSON.stringify({message:msg,content:b64e(JSON.stringify(obj,null,2)+'\n'),sha,branch})})},
+    async enabled(){const r=await call('/actions/variables/PIPELINE_ENABLED');if(r.status===404)return true;return(await r.json()).value!=='false'},
+    async setEnabled(on){
+      const body=JSON.stringify({name:'PIPELINE_ENABLED',value:on?'true':'false'});
+      const r=await call('/actions/variables/PIPELINE_ENABLED',{method:'PATCH',body});
+      if(r.status===404)await call('/actions/variables',{method:'POST',body});
+    },
+    async runs(){return(await(await call('/actions/runs?per_page=8')).json()).workflow_runs||[]},
+    async dispatch(ref,inputs){await call('/actions/workflows/monitor-and-render.yml/dispatches',{method:'POST',body:JSON.stringify(inputs?{ref,inputs}:{ref})})}
+  };
+}
+
+const STATUS={
+  RUNNING:{c:'#22c55e',t:'Operational'},
+  WORKING:{c:'#38bdf8',t:'Running now'},
+  STOPPED:{c:'#9ca3af',t:'Paused'},
+  ERROR:{c:'#ef4444',t:'Attention needed'}
+};
+const ago=t=>{if(!t)return'never';const s=(Date.now()-new Date(t))/1000;if(s<90)return'just now';if(s<3600)return Math.round(s/60)+' min ago';if(s<86400)return Math.round(s/3600)+' h ago';return Math.round(s/86400)+' d ago'};
+const when=t=>t?new Date(t).toLocaleString([],{weekday:'short',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'Immediately';
+const group=logs=>{const out=[];for(const l of logs){const k=l.level+l.agent+l.msg;const last=out[out.length-1];if(last&&last.k===k)last.n++;else out.push({...l,k,n:1})}return out};
+const explain=l=>{
+  const m=l.msg||'';
+  if(/AI review failed/i.test(m))return'AI review failed (Gemini)';
+  if(/cookies/i.test(m))return'YouTube cookies problem';
+  if(/Sign in to confirm/i.test(m))return'YouTube blocked a download';
+  if(/quota/i.test(m))return'API quota reached';
+  if(/LLM failed/i.test(m))return'Title generator fell back to a template';
+  if(/Instagram/i.test(m))return'Instagram publishing problem';
+  if(/YouTube upload/i.test(m))return'YouTube upload problem';
+  return l.agent+' '+(l.level==='ERROR'?'error':l.level==='WARN'?'warning':'event');
+};
+
+function Mark(){return html`<div class="h-9 w-9 rounded-lg bg-accent grid place-items-center text-white font-bold text-sm shrink-0" aria-hidden="true">G6</div>`}
+function Card({title,right,children,pad=true}){
+  return html`<section class="rounded-xl bg-panel border border-line">
+    ${title&&html`<div class="flex items-center justify-between px-4 pt-4"><h2 class="text-sm font-semibold">${title}</h2>${right}</div>`}
+    <div class=${pad?'p-4':''}>${children}</div></section>`;
+}
+function Kpi({label,value,hint,bar}){
+  return html`<div class="rounded-xl bg-panel border border-line p-4">
+    <div class="text-xs uppercase tracking-wide text-mute">${label}</div>
+    <div class="num text-2xl font-semibold mt-1">${value}</div>
+    ${bar!=null&&html`<div class="h-1.5 rounded-full bg-line mt-3 overflow-hidden"><div class="h-1.5 rounded-full bg-accent" style=${{width:Math.min(100,bar)+'%'}}></div></div>`}
+    ${hint&&html`<div class="text-xs text-mute mt-2">${hint}</div>`}</div>`;
+}
+function Badge({ok,warn,children}){
+  const c=ok?'#22c55e':warn?'#f59e0b':'#ef4444';
+  return html`<span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium" style=${{color:c,background:c+'1a'}}>${children}</span>`;
+}
+
+function Setup({cfg,onSave}){
+  const [repo,setRepo]=useState(cfg.repo||'');const [token,setToken]=useState(cfg.token||'');
+  return html`<div class="max-w-md mx-auto p-6 pt-14 space-y-5">
+    <div class="flex items-center gap-3"><${Mark}/><div><div class="font-semibold">Chaos of GTA 6</div><div class="text-xs text-mute">Automation console</div></div></div>
+    <h1 class="text-xl font-semibold">Connect your repository</h1>
+    <p class="text-sm text-mute">Use a fine-grained token with Contents, Actions and Variables set to read and write. It is stored in this browser only.</p>
+    <input class="w-full rounded-lg bg-panel border border-line p-3 text-sm" placeholder="owner/repo" value=${repo} onInput=${e=>setRepo(e.target.value.trim())}/>
+    <input class="w-full rounded-lg bg-panel border border-line p-3 text-sm" type="password" placeholder="GitHub token" value=${token} onInput=${e=>setToken(e.target.value.trim())}/>
+    <button class="btn w-full bg-accent text-white" disabled=${!repo.includes('/')||!token} onClick=${()=>onSave({repo,token})}>Connect</button>
+  </div>`;
+}
+
+function LogRow({l}){
+  const [open,setOpen]=useState(false);
+  const color=l.level==='ERROR'?'#ef4444':l.level==='WARN'?'#f59e0b':'#22c55e';
+  return html`<li class="py-3 border-t border-line first:border-t-0 cursor-pointer" onClick=${()=>setOpen(!open)}>
+    <div class="flex items-start gap-3">
+      <span class="mt-1.5 h-2 w-2 rounded-full shrink-0" style=${{background:color}}></span>
+      <div class="min-w-0 flex-1">
+        <div class="text-sm font-medium">${l.level==='INFO'?(l.msg||'').slice(0,120):explain(l)}${l.n>1?html` <span class="num text-mute font-normal">×${l.n}</span>`:''}</div>
+        <div class="text-xs text-mute mt-0.5">${l.agent} · ${ago(l.t)}</div>
+        ${open&&html`<pre class="mt-2 whitespace-pre-wrap break-words rounded-lg bg-bg border border-line p-3 text-xs text-ink">${l.msg}</pre>`}
+      </div>
+      <span class="text-mute text-xs mt-0.5">${open?'Hide':'Details'}</span>
+    </div></li>`;
+}
+
+function ClipRow({c,pub}){
+  const ig=c.ig_id||pub.items?.[c.id]?.ig_id;
+  return html`<div class="rounded-lg bg-bg border border-line p-3">
+    <div class="flex items-start justify-between gap-3"><div class="font-medium text-sm">${c.title}</div>${c.score?html`<${Badge} ok=${c.score>=7} warn=${c.score<7}>${c.score}/10<//>`:''}</div>
+    <div class="text-xs text-mute mt-1">${c.creator} · ${c.mode==='live'?'Posted live':c.status==='published'?'Published':'Scheduled '+when(c.publish_at)}</div>
+    <div class="flex gap-2 mt-2"><${Badge} ok=${!!c.yt_id}>YouTube ${c.yt_id?'✓':'✗'}<//><${Badge} ok=${!!ig} warn=${!ig}>Reels ${ig?'✓':'pending'}<//></div></div>`;
+}
+
+function Channels({gh:api,branch,notify}){
+  const [doc,setDoc]=useState(null);const [busy,setBusy]=useState(false);
+  useEffect(()=>{api.file('config/channels.json').then(setDoc).catch(e=>notify(e.message))},[]);
+  if(!doc)return html`<p class="text-mute text-sm">Loading…</p>`;
+  const list=doc.data.channels;
+  const upd=(i,p)=>setDoc({...doc,data:{channels:list.map((c,j)=>j===i?{...c,...p}:c)}});
+  const add=()=>list.length<MAXCH&&setDoc({...doc,data:{channels:[...list,{name:'',channel:'',active:true}]}});
+  const del=i=>setDoc({...doc,data:{channels:list.filter((_,j)=>j!==i)}});
+  const save=async()=>{
+    const clean=list.filter(c=>c.channel&&c.channel.trim()).map(c=>({name:(c.name||'').trim()||c.channel.trim(),channel:c.channel.trim(),active:!!c.active}));
+    setBusy(true);
+    try{await api.save('config/channels.json',{channels:clean},doc.sha,'Update tracked channels',branch);setDoc(await api.file('config/channels.json'));notify('Creators saved')}
+    catch(e){notify(e.message)}setBusy(false);
+  };
+  return html`<div class="space-y-3">
+    ${list.map((c,i)=>html`<div key=${i} class="rounded-lg bg-bg border border-line p-3 space-y-2">
+      <div class="flex gap-2">
+        <input class="flex-1 min-w-0 rounded-md bg-panel border border-line px-3 py-2 text-sm" placeholder="Creator name" value=${c.name} onInput=${e=>upd(i,{name:e.target.value})}/>
+        <button class=${'rounded-md px-3 text-xs font-medium border '+(c.active?'border-ok text-ok':'border-line text-mute')} onClick=${()=>upd(i,{active:!c.active})}>${c.active?'Active':'Paused'}</button>
+        <button aria-label="Remove creator" class="rounded-md px-3 border border-line text-bad" onClick=${()=>del(i)}>✕</button>
+      </div>
+      <input class="w-full rounded-md bg-panel border border-line px-3 py-2 text-sm" placeholder="@handle, channel link or UC… id" value=${c.channel} onInput=${e=>upd(i,{channel:e.target.value})}/>
+    </div>`)}
+    <div class="flex items-center gap-3">
+      <button class="btn border border-line text-ink" disabled=${list.length>=MAXCH} onClick=${add}>Add creator</button>
+      <span class="num text-xs text-mute">${list.length} of ${MAXCH}</span>
+      <button class="btn ml-auto bg-accent text-white" disabled=${busy} onClick=${save}>Save changes</button>
+    </div></div>`;
+}
+
+function App(){
+  const [cfg,setCfg]=useState(()=>JSON.parse(localStorage.getItem(LS)||'{}'));
+  const [d,setD]=useState(null);const [msg,setMsg]=useState('');const [busy,setBusy]=useState(false);
+  const [url,setUrl]=useState('');const [sel,setSel]=useState({});const [postNow,setPostNow]=useState(false);const [sent,setSent]=useState([]);
+  const [tab,setTab]=useState('overview');const [issuesOnly,setIssuesOnly]=useState(false);const [more,setMore]=useState(false);
+  const api=useRef(null);
+  const notify=m=>{setMsg(m);setTimeout(()=>setMsg(''),5000)};
+  const load=useCallback(async()=>{
+    if(!api.current)return;const a=api.current;
+    try{
+      const [repo,enabled,runs,p,c,pub,man,rev,dn,sl]=await Promise.all([a.repo(),a.enabled(),a.runs(),a.file('state/pipeline.json'),a.file('state/clips.json'),a.file('state/publish.json'),a.file('state/manual.json'),a.file('state/review.json'),a.file('state/review_done.json'),a.file('state/selected.json')]);
+      setD({branch:repo.default_branch,enabled,runs,p:p?.data||{},clips:c?.data.clips||[],pub:pub?.data||{},manual:man?.data||{},review:rev?.data||{},done:dn?.data||{},selected:sl?.data||{}});
+    }catch(e){notify(e.message)}
+  },[]);
+  useEffect(()=>{if(cfg.repo&&cfg.token){api.current=gh(cfg);load();const t=setInterval(load,20000);return()=>clearInterval(t)}},[cfg]);
+  if(!cfg.repo||!cfg.token)return html`<${Setup} cfg=${cfg} onSave=${c=>{localStorage.setItem(LS,JSON.stringify(c));setCfg(c)}}/>`;
+  if(!d)return html`<p class="p-6 text-mute text-sm">Loading… ${msg}</p>`;
+
+  const working=d.runs.some(r=>r.path.includes('monitor-and-render')&&['in_progress','queued'].includes(r.status));
+  const status=!d.enabled?'STOPPED':working?'WORKING':d.p.status==='ERROR'?'ERROR':'RUNNING';
+  const S=STATUS[status];
+  const act=async(fn,ok)=>{setBusy(true);try{await fn();notify(ok);await load()}catch(e){notify(e.message)}setBusy(false)};
+  const toggle=()=>act(async()=>{if(d.enabled)await api.current.setEnabled(false);else{await api.current.setEnabled(true);await api.current.dispatch(d.branch)}},d.enabled?'Pipeline paused. A run in progress will finish.':'Pipeline started');
+  const runNow=()=>act(()=>api.current.dispatch(d.branch),'Run requested');
+
+  const daily=d.p.daily||{count:0,quota:null};
+  const queue=d.clips.filter(c=>['scheduled','go_live','live_posted'].includes(c.status)).sort((a,b)=>(a.publish_at||'')<(b.publish_at||'')?-1:1);
+  const published=d.clips.filter(c=>c.status==='published');
+  const allLogs=[...(d.p.logs||[]),...(d.pub.logs||[]),...(d.manual.logs||[]),...(d.selected.logs||[])].sort((a,b)=>a.t<b.t?1:-1);
+  const day=Date.now()-864e5;
+  const issues=allLogs.filter(l=>l.level!=='INFO'&&new Date(l.t)>day);
+  const errCount=issues.filter(l=>l.level==='ERROR').length;
+  const lastRun=allLogs.find(l=>/run finished/.test(l.msg||''));
+  const recent=group(issues).slice(0,3);
+  let logs=group(issuesOnly?allLogs.filter(l=>l.level!=='INFO'):allLogs);
+  const shown=more?logs.slice(0,60):logs.slice(0,10);
+  const live=d.p.live||[];
+  const mp=d.manual||{};
+  const manualBusy=mp.status==='WORKING'&&(Date.now()-new Date(mp.updated))<45*60e3;
+  const lastManual=((mp.logs||[]).slice().reverse().find(l=>/finished/.test(l.msg))||{}).msg;
+  const doneIds=(d.done&&d.done.items)||{};
+  const cands=((d.review&&d.review.items)||[]).filter(i=>!doneIds[i.id]&&!sent.includes(i.id)).sort((a,b)=>(b.score==null?-1:b.score)-(a.score==null?-1:a.score));
+  const chosen=cands.filter(c=>sel[c.id]).map(c=>c.id);
+  const findClips=()=>act(()=>api.current.dispatch(d.branch,{mode:'manual_url',url:url.trim()}),'Finding clips. This usually takes 10 to 25 minutes.');
+  const schedule=()=>act(async()=>{await api.current.dispatch(d.branch,{mode:'publish_selected',ids:chosen.join(','),post_now:postNow?'true':'false',discard:''});setSent(x=>[...x,...chosen]);setSel({})},(postNow?'Posting ':'Scheduling ')+chosen.length+' clip(s). Check Queue in a few minutes.');
+  const discardRest=()=>{const rest=cands.filter(c=>!sel[c.id]).map(c=>c.id);if(!rest.length)return;act(async()=>{await api.current.dispatch(d.branch,{mode:'publish_selected',ids:'',post_now:'false',discard:rest.join(',')});setSent(x=>[...x,...rest])},'Discarding '+rest.length+' clip(s)')};
+  const tabs=[['overview','Overview'],['review','Review'+(cands.length?` (${cands.length})`:'')],['queue','Queue'+(queue.length?` (${queue.length})`:'')],['activity','Activity'],['creators','Creators']];
+
+  return html`<div class="max-w-xl mx-auto pb-24">
+    <header class="sticky top-0 z-10 bg-bg/95 backdrop-blur border-b border-line">
+      <div class="flex items-center gap-3 px-4 py-3">
+        <${Mark}/>
+        <div class="flex-1 min-w-0"><div class="font-semibold leading-tight truncate">Chaos of GTA 6</div><div class="text-xs text-mute">Automation console</div></div>
+        <span class="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-xs font-medium">
+          <span class=${'h-2 w-2 rounded-full '+(status==='WORKING'?'pulse':'')} style=${{background:S.c}}></span>${S.t}</span>
+      </div>
+      <nav class="flex gap-1 px-3 overflow-x-auto" aria-label="Sections">
+        ${tabs.map(([k,v])=>html`<button key=${k} class=${'px-3 py-3 text-sm font-medium border-b-2 whitespace-nowrap '+(tab===k?'border-accent text-ink':'border-transparent text-mute')} onClick=${()=>setTab(k)}>${v}</button>`)}
+      </nav>
+    </header>
+
+    <main class="p-4 space-y-4">
+    ${tab==='overview'&&html`<${React.Fragment}>
+      <${Card} title="Pipeline">
+        <p class="text-sm text-mute">${status==='WORKING'?(d.p.step||'Starting…'):status==='STOPPED'?'Paused. Scheduled runs are skipped until you start it again.':status==='ERROR'?'The last run finished with errors. See below.':'Checks for new streams about every 20 minutes.'}</p>
+        <div class="grid grid-cols-2 gap-3 mt-4">
+          <button class=${'btn '+(d.enabled?'border border-line text-ink':'bg-accent text-white')} disabled=${busy} onClick=${toggle}>${d.enabled?'Pause pipeline':'Start pipeline'}</button>
+          <button class="btn border border-line text-ink" disabled=${busy||!d.enabled} onClick=${runNow}>Run now</button>
+        </div>
+        <div class="text-xs text-mute mt-3">Last run ${ago(d.p.last_run)}${lastRun?' · '+(lastRun.msg||'').replace('run finished: ',''):''}</div>
+      <//>
+
+      <div class="grid grid-cols-2 gap-3">
+        <${Kpi} label="Posted today" value=${daily.quota?html`${daily.count}<span class="text-mute text-base font-normal"> / ${daily.quota}</span>`:daily.count} bar=${daily.quota?daily.count/daily.quota*100:null} hint=${daily.quota?null:'No daily cap'}/>
+        <${Kpi} label="In queue" value=${queue.length} hint="Waiting to publish"/>
+        <${Kpi} label="Published" value=${published.length} hint="Recent history"/>
+        <${Kpi} label="Issues, 24 h" value=${errCount} hint=${errCount?'Errors logged':'No errors'}/>
+      </div>
+
+      ${live.length>0&&html`<${Card} title="Live now">${live.map(l=>html`<div key=${l.video_id} class="flex items-center justify-between py-1 text-sm"><span class="truncate">${l.creator}</span><span class="num text-mute">${l.viewers?Number(l.viewers).toLocaleString()+' watching':''}</span></div>`)}<//>`}
+
+      ${recent.length>0&&html`<${Card} title="Needs attention" right=${html`<button class="text-xs text-accent" onClick=${()=>{setTab('activity');setIssuesOnly(true)}}>View all</button>`} pad=${false}>
+        <ul class="px-4 pb-2">${recent.map((l,i)=>html`<${LogRow} key=${l.k+i} l=${l}/>`)}</ul><//>`}
+    <//>`}
+
+    ${tab==='review'&&html`<${React.Fragment}>
+      <${Card} title="Add a video">
+        <p class="text-sm text-mute">Paste a YouTube video or live link. The system finds the best moments and builds previews. Nothing is posted until you choose.</p>
+        <input class="w-full rounded-lg bg-bg border border-line p-3 text-sm mt-3" placeholder="https://www.youtube.com/watch?v=..." value=${url} onInput=${e=>setUrl(e.target.value)}/>
+        <button class="btn w-full bg-accent text-white mt-3" disabled=${busy||manualBusy||!url.trim()} onClick=${findClips}>${manualBusy?'Working…':'Find clips'}</button>
+        <div class="text-xs text-mute mt-3">${manualBusy?(mp.step||'Starting…'):mp.updated?'Last job '+ago(mp.updated)+(lastManual?' · '+lastManual:''):'No videos processed yet.'}</div>
+      <//>
+      <${Card} title=${'Previews ('+cands.length+')'}>
+        ${cands.length===0?html`<p class="text-sm text-mute">No previews waiting. Add a video above.</p>`:html`<div class="space-y-4">${cands.map(c=>html`<div key=${c.id} class=${'rounded-xl border p-3 '+(sel[c.id]?'border-accent bg-soft':'border-line bg-bg')}>
+          <video controls playsInline preload="metadata" src=${c.preview_url} class="w-full max-w-[240px] mx-auto rounded-lg bg-black" style=${{aspectRatio:'9/16'}}></video>
+          <div class="mt-3 flex items-start justify-between gap-3"><div class="font-medium text-sm">${c.title}</div>${c.score!=null?html`<${Badge} ok=${c.score>=7} warn=${c.score<7}>${c.score}/10<//>`:html`<${Badge} warn=${true}>Unrated<//>`}</div>
+          <div class="text-xs text-mute mt-1">${c.creator} · ${Math.round(c.length||0)}s</div>
+          <div class="text-xs text-mute mt-1">${c.reason}</div>
+          <button class=${'btn w-full mt-3 '+(sel[c.id]?'bg-accent text-white':'border border-line text-ink')} onClick=${()=>setSel({...sel,[c.id]:!sel[c.id]})}>${sel[c.id]?'Selected ✓':'Select this clip'}</button>
+        </div>`)}</div>`}
+        ${cands.length>0&&html`<button class="text-sm text-mute underline mt-4" onClick=${discardRest}>Discard all unselected</button>`}
+      <//>
+    <//>`}
+
+    ${tab==='queue'&&html`<${React.Fragment}>
+      <${Card} title="Scheduled">
+        ${queue.length===0?html`<p class="text-sm text-mute">Nothing queued. Clips appear here after a run finds a strong moment.</p>`:html`<div class="space-y-3">${queue.map(c=>html`<${ClipRow} key=${c.id} c=${c} pub=${d.pub}/>`)}</div>`}
+      <//>
+      ${published.length>0&&html`<${Card} title="Recently published"><div class="space-y-3">${published.slice(-8).reverse().map(c=>html`<${ClipRow} key=${c.id} c=${c} pub=${d.pub}/>`)}</div><//>`}
+    <//>`}
+
+    ${tab==='activity'&&html`<${Card} title="Activity" pad=${false} right=${html`<div class="flex gap-1">
+        <button class=${'rounded-md px-2.5 py-1 text-xs font-medium border '+(!issuesOnly?'border-accent text-ink':'border-line text-mute')} onClick=${()=>setIssuesOnly(false)}>All</button>
+        <button class=${'rounded-md px-2.5 py-1 text-xs font-medium border '+(issuesOnly?'border-accent text-ink':'border-line text-mute')} onClick=${()=>setIssuesOnly(true)}>Issues</button></div>`}>
+      <ul class="px-4 pb-2 mt-2">${shown.length===0?html`<li class="py-4 text-sm text-mute">${issuesOnly?'No issues recorded.':'Nothing logged yet.'}</li>`:shown.map((l,i)=>html`<${LogRow} key=${l.k+i} l=${l}/>`)}</ul>
+      ${logs.length>10&&html`<div class="px-4 pb-4"><button class="text-sm text-accent" onClick=${()=>setMore(!more)}>${more?'Show less':'Show more'}</button></div>`}
+    <//>`}
+
+    ${tab==='creators'&&html`<${Card} title="Tracked creators"><${Channels} gh=${api.current} branch=${d.branch} notify=${notify}/><//>`}
+    </main>
+
+    <footer class="px-4 text-center text-xs text-mute"><button class="underline" onClick=${()=>{localStorage.removeItem(LS);setCfg({})}}>Disconnect</button> · Auto-refreshes every 20 s</footer>
+    ${tab==='review'&&chosen.length>0&&html`<div class="fixed bottom-0 inset-x-0 bg-panel border-t border-line p-3"><div class="max-w-xl mx-auto flex items-center gap-3">
+      <label class="flex items-center gap-2 text-sm"><input type="checkbox" checked=${postNow} onChange=${e=>setPostNow(e.target.checked)}/>Post now</label>
+      <button class="btn flex-1 bg-accent text-white" disabled=${busy} onClick=${schedule}>${postNow?'Post':'Schedule'} ${chosen.length} clip${chosen.length>1?'s':''}</button></div></div>`}
+    ${msg&&html`<div role="status" class=${'fixed left-4 right-4 max-w-xl mx-auto rounded-lg bg-ink text-bg p-3 text-sm font-medium shadow-lg '+(tab==='review'&&chosen.length>0?'bottom-20':'bottom-4')}>${msg}</div>`}
+  </div>`;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+</script>
+</body>
+</html>
