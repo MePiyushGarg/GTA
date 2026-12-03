@@ -12,8 +12,14 @@
       "agent": "manual",
       "level": "INFO",
       "msg": "8 candidate moments found"
+    },
+    {
+      "t": "2026-12-03T03:51:18Z",
+      "agent": "manual",
+      "level": "ERROR",
+      "msg": "RUglDhbZ7S4_0: DownloadError: ERROR: [youtube] RUglDhbZ7S4: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     }
   ],
-  "step": "building preview 1 of 8",
-  "updated": "2026-12-03T03:49:31Z"
+  "step": "building preview 2 of 8",
+  "updated": "2026-12-03T03:51:18Z"
 }
