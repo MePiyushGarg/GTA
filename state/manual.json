@@ -1,6 +1,19 @@
 {
   "status": "WORKING",
-  "logs": [],
-  "step": "reading the video",
-  "updated": "2026-12-03T03:41:54Z"
+  "logs": [
+    {
+      "t": "2026-12-03T03:41:56Z",
+      "agent": "manual",
+      "level": "INFO",
+      "msg": "Video: Live Insaan - Stealing the Fastest Superbikes & Supercars Today in GTA 6 🛑"
+    },
+    {
+      "t": "2026-12-03T03:49:31Z",
+      "agent": "manual",
+      "level": "INFO",
+      "msg": "8 candidate moments found"
+    }
+  ],
+  "step": "building preview 1 of 8",
+  "updated": "2026-12-03T03:49:31Z"
 }
