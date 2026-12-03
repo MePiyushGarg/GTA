@@ -30,8 +30,14 @@
       "agent": "manual",
       "level": "ERROR",
       "msg": "RUglDhbZ7S4_4170: DownloadError: ERROR: [youtube] RUglDhbZ7S4: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+    },
+    {
+      "t": "2026-12-03T03:56:23Z",
+      "agent": "manual",
+      "level": "ERROR",
+      "msg": "RUglDhbZ7S4_6270: DownloadError: ERROR: [youtube] RUglDhbZ7S4: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     }
   ],
-  "step": "building preview 4 of 8",
-  "updated": "2026-12-03T03:54:46Z"
+  "step": "building preview 5 of 8",
+  "updated": "2026-12-03T03:56:23Z"
 }
