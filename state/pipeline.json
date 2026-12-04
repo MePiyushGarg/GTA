@@ -72,6 +72,12 @@
       "agent": "pipeline",
       "level": "INFO",
       "msg": "run finished: 0 new clips, 3 errors"
+    },
+    {
+      "t": "2026-12-04T13:59:18Z",
+      "agent": "monitor",
+      "level": "INFO",
+      "msg": "4 GTA 6 targets (1 live). Ranked: Live Insaan (6787), Live Insaan (1214619), CarryisLive (787385), RakaZone Gaming (61043)"
     }
   ],
   "processed": [],
@@ -80,9 +86,11 @@
     "IQmKWzEn3vg": 1,
     "0yS6ivez3cs": 1
   },
-  "live_cursor": {},
-  "step": "starting",
-  "updated": "2026-12-04T13:59:15Z",
+  "live_cursor": {
+    "YGnzZraR-Ok": 1571.621150970459
+  },
+  "step": "highlight IQmKWzEn3vg",
+  "updated": "2026-12-04T14:06:05Z",
   "channel_ids": {
     "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
     "@TechnoGamerzOfficial": "UCX8pnu3DYUnx8qy8V_c6oHg",
@@ -94,11 +102,20 @@
   "ignored": [
     "-IRvAZa9Oj4",
     "5IzJZJafIR8",
+    "6InfNp70ElA",
     "UxgjGZih1Pk",
     "XEwWmbgITco",
-    "oG2Fee420MA"
+    "oG2Fee420MA",
+    "oGzY5wIbEvA"
   ],
-  "live": [],
+  "live": [
+    {
+      "video_id": "YGnzZraR-Ok",
+      "creator": "Live Insaan",
+      "title": "Time for the Biggest Mafia Heist in GTA 6 🛑",
+      "viewers": 6787
+    }
+  ],
   "rejected": {
     "RUglDhbZ7S4": [
       [
