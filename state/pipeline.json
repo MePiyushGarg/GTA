@@ -78,6 +78,18 @@
       "agent": "monitor",
       "level": "INFO",
       "msg": "4 GTA 6 targets (1 live). Ranked: Live Insaan (6787), Live Insaan (1214619), CarryisLive (787385), RakaZone Gaming (61043)"
+    },
+    {
+      "t": "2026-12-04T14:21:31Z",
+      "agent": "edit",
+      "level": "ERROR",
+      "msg": "DownloadError: ERROR: This format cannot be partially downloaded. Aborting"
+    },
+    {
+      "t": "2026-12-04T14:24:43Z",
+      "agent": "review",
+      "level": "INFO",
+      "msg": "RUglDhbZ7S4_14675 score 2/10: The clip is just a slow cutscene with minimal streamer reaction and no exciting gameplay or punchline."
     }
   ],
   "processed": [],
@@ -89,8 +101,8 @@
   "live_cursor": {
     "YGnzZraR-Ok": 1571.621150970459
   },
-  "step": "edit YGnzZraR-Ok_0",
-  "updated": "2026-12-04T14:20:52Z",
+  "step": "edit IQmKWzEn3vg_5195",
+  "updated": "2026-12-04T14:24:43Z",
   "channel_ids": {
     "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
     "@TechnoGamerzOfficial": "UCX8pnu3DYUnx8qy8V_c6oHg",
@@ -129,6 +141,10 @@
       [
         12575,
         12620
+      ],
+      [
+        14675,
+        14720
       ]
     ],
     "IQmKWzEn3vg": [
