@@ -48,13 +48,19 @@
       "agent": "review",
       "level": "INFO",
       "msg": "RUglDhbZ7S4_12575 score 2/10: The clip features a dialogue cutscene from Need for Speed Unbound rather than GTA 6 gameplay, and lacks action, chaos, or a strong comedic h"
+    },
+    {
+      "t": "2026-12-04T05:27:04Z",
+      "agent": "edit",
+      "level": "ERROR",
+      "msg": "RuntimeError: AI review failed, clip skipped: Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
     }
   ],
   "processed": [],
   "attempts": {},
   "live_cursor": {},
-  "step": "edit IQmKWzEn3vg_5195",
-  "updated": "2026-12-04T05:22:41Z",
+  "step": "edit 0yS6ivez3cs_775",
+  "updated": "2026-12-04T05:27:04Z",
   "channel_ids": {
     "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
     "@TechnoGamerzOfficial": "UCX8pnu3DYUnx8qy8V_c6oHg",
