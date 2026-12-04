@@ -132,6 +132,12 @@
       "agent": "monitor",
       "level": "INFO",
       "msg": "2 GTA 6 targets (0 live). Ranked: Live Insaan (841387), CarryisLive (577730)"
+    },
+    {
+      "t": "2026-12-04T22:07:15Z",
+      "agent": "review",
+      "level": "INFO",
+      "msg": "YGnzZraR-Ok_3865 score 4/10: Accidentally exiting the cab and getting the ride cancelled is slightly relatable, but there is no big chaos or satisfying payoff, mostly ju"
     }
   ],
   "processed": [],
@@ -143,8 +149,8 @@
   "live_cursor": {
     "YGnzZraR-Ok": 1571.621150970459
   },
-  "step": "edit YGnzZraR-Ok_3865",
-  "updated": "2026-12-04T22:04:48Z",
+  "step": "edit 2IPRFlksDtE_3725",
+  "updated": "2026-12-04T22:07:15Z",
   "channel_ids": {
     "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
     "@TechnoGamerzOfficial": "UCX8pnu3DYUnx8qy8V_c6oHg",
@@ -208,6 +214,12 @@
       [
         4805,
         4850
+      ]
+    ],
+    "YGnzZraR-Ok": [
+      [
+        3865,
+        3910
       ]
     ]
   },
