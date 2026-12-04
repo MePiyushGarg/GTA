@@ -60,13 +60,23 @@
       "agent": "review",
       "level": "INFO",
       "msg": "0yS6ivez3cs_775 score 2/10: The clip consists entirely of character customization menus browsing outfits with no gameplay action or exciting payoff."
+    },
+    {
+      "t": "2026-12-04T05:31:06Z",
+      "agent": "edit",
+      "level": "ERROR",
+      "msg": "RuntimeError: AI review failed, clip skipped: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
     }
   ],
   "processed": [],
-  "attempts": {},
+  "attempts": {
+    "RUglDhbZ7S4": 1,
+    "IQmKWzEn3vg": 1,
+    "0yS6ivez3cs": 1
+  },
   "live_cursor": {},
-  "step": "edit RUglDhbZ7S4_14675",
-  "updated": "2026-12-04T05:29:23Z",
+  "step": "scheduler",
+  "updated": "2026-12-04T05:31:06Z",
   "channel_ids": {
     "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
     "@TechnoGamerzOfficial": "UCX8pnu3DYUnx8qy8V_c6oHg",
