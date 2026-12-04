@@ -1,5 +1,5 @@
 {
-  "status": "WORKING",
+  "status": "ERROR",
   "logs": [
     {
       "t": "2026-12-04T04:45:44Z",
@@ -192,6 +192,12 @@
       "agent": "edit",
       "level": "ERROR",
       "msg": "RuntimeError: AI review failed, clip skipped: Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+      "t": "2026-12-04T22:30:39Z",
+      "agent": "pipeline",
+      "level": "INFO",
+      "msg": "run finished: 0 new clips, 8 errors"
     }
   ],
   "processed": [],
@@ -205,8 +211,8 @@
   "live_cursor": {
     "YGnzZraR-Ok": 1571.621150970459
   },
-  "step": "scheduler",
-  "updated": "2026-12-04T22:30:37Z",
+  "step": "",
+  "updated": "2026-12-04T22:30:39Z",
   "channel_ids": {
     "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
     "@TechnoGamerzOfficial": "UCX8pnu3DYUnx8qy8V_c6oHg",
@@ -290,5 +296,5 @@
     "quota": null,
     "count": 0
   },
-  "last_run": "2026-12-04T05:31:08Z"
+  "last_run": "2026-12-04T22:30:39Z"
 }
