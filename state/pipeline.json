@@ -180,6 +180,12 @@
       "agent": "edit",
       "level": "ERROR",
       "msg": "RuntimeError: AI review failed, clip skipped: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+    },
+    {
+      "t": "2026-12-04T22:27:57Z",
+      "agent": "edit",
+      "level": "ERROR",
+      "msg": "RuntimeError: AI review failed, clip skipped: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
     }
   ],
   "processed": [],
@@ -191,8 +197,8 @@
   "live_cursor": {
     "YGnzZraR-Ok": 1571.621150970459
   },
-  "step": "edit YGnzZraR-Ok_7765",
-  "updated": "2026-12-04T22:24:36Z",
+  "step": "edit 2IPRFlksDtE_905",
+  "updated": "2026-12-04T22:27:57Z",
   "channel_ids": {
     "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
     "@TechnoGamerzOfficial": "UCX8pnu3DYUnx8qy8V_c6oHg",
