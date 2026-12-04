@@ -1,9 +1,33 @@
 {
   "status": "WORKING",
-  "logs": [],
+  "logs": [
+    {
+      "t": "2026-12-04T04:45:44Z",
+      "agent": "monitor",
+      "level": "INFO",
+      "msg": "3 GTA 6 targets (0 live). Ranked: Live Insaan (1188223), CarryisLive (771067), RakaZone Gaming (60390)"
+    }
+  ],
   "processed": [],
   "attempts": {},
   "live_cursor": {},
-  "step": "starting",
-  "updated": "2026-12-04T04:45:41Z"
+  "step": "highlight IQmKWzEn3vg",
+  "updated": "2026-12-04T04:51:21Z",
+  "channel_ids": {
+    "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
+    "@TechnoGamerzOfficial": "UCX8pnu3DYUnx8qy8V_c6oHg",
+    "@GamerFleet": "UCWxcAUWjF3B_S6fFLqOh7Rw",
+    "@LiveInsaan": "UCFwKgzKe-EdTz83r6wzhmOw",
+    "@RakaZoneGaming": "UCRj_BU95SebaRi2FziXEoTg",
+    "@CarryisLive": "UC0IWRLai-BAwci_e9MylNGw"
+  },
+  "ignored": [
+    "-IRvAZa9Oj4",
+    "5IzJZJafIR8",
+    "UxgjGZih1Pk",
+    "XEwWmbgITco",
+    "oG2Fee420MA"
+  ],
+  "live": [],
+  "rejected": {}
 }
