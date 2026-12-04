@@ -1,1 +1,9 @@
-{}
+{
+  "status": "WORKING",
+  "logs": [],
+  "processed": [],
+  "attempts": {},
+  "live_cursor": {},
+  "step": "starting",
+  "updated": "2026-12-04T04:45:41Z"
+}
