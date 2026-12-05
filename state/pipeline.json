@@ -198,6 +198,12 @@
       "agent": "pipeline",
       "level": "INFO",
       "msg": "run finished: 0 new clips, 8 errors"
+    },
+    {
+      "t": "2026-12-05T03:12:11Z",
+      "agent": "monitor",
+      "level": "INFO",
+      "msg": "2 GTA 6 targets (0 live). Ranked: Live Insaan (868702), CarryisLive (596462)"
     }
   ],
   "processed": [],
@@ -211,8 +217,8 @@
   "live_cursor": {
     "YGnzZraR-Ok": 1571.621150970459
   },
-  "step": "starting",
-  "updated": "2026-12-05T03:12:09Z",
+  "step": "highlight 2IPRFlksDtE",
+  "updated": "2026-12-05T03:17:56Z",
   "channel_ids": {
     "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
     "@TechnoGamerzOfficial": "UCX8pnu3DYUnx8qy8V_c6oHg",
