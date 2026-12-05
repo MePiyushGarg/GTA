@@ -246,6 +246,12 @@
       "agent": "edit",
       "level": "ERROR",
       "msg": "RuntimeError: AI review failed, clip skipped: Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+      "t": "2026-12-05T03:45:35Z",
+      "agent": "review",
+      "level": "INFO",
+      "msg": "2IPRFlksDtE_905 score 2/10: This is not GTA 6 gameplay and the clip is just a slow drone eavesdropping mission with minimal reaction and no chaotic payoff."
     }
   ],
   "processed": [],
@@ -253,14 +259,14 @@
     "RUglDhbZ7S4": 1,
     "IQmKWzEn3vg": 1,
     "0yS6ivez3cs": 1,
-    "YGnzZraR-Ok": 1,
-    "2IPRFlksDtE": 1
+    "YGnzZraR-Ok": 2,
+    "2IPRFlksDtE": 2
   },
   "live_cursor": {
     "YGnzZraR-Ok": 1571.621150970459
   },
-  "step": "edit 2IPRFlksDtE_905",
-  "updated": "2026-12-05T03:43:09Z",
+  "step": "scheduler",
+  "updated": "2026-12-05T03:45:35Z",
   "channel_ids": {
     "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
     "@TechnoGamerzOfficial": "UCX8pnu3DYUnx8qy8V_c6oHg",
@@ -352,6 +358,10 @@
       [
         4665,
         4710
+      ],
+      [
+        905,
+        950
       ]
     ]
   },
