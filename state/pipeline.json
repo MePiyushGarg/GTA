@@ -372,6 +372,12 @@
       "agent": "monitor",
       "level": "INFO",
       "msg": "1 GTA 6 targets (0 live). Ranked: CarryisLive (633750)"
+    },
+    {
+      "t": "2026-12-06T23:48:53Z",
+      "agent": "edit",
+      "level": "ERROR",
+      "msg": "RuntimeError: AI review failed, clip skipped: Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
     }
   ],
   "processed": [
@@ -389,8 +395,8 @@
     "YGnzZraR-Ok": 1571.621150970459,
     "O6jY-HdOXos": 3726.775214910507
   },
-  "step": "edit O6jY-HdOXos_2010",
-  "updated": "2026-12-06T23:43:18Z",
+  "step": "edit O6jY-HdOXos_6090",
+  "updated": "2026-12-06T23:48:53Z",
   "channel_ids": {
     "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
     "@TechnoGamerzOfficial": "UCX8pnu3DYUnx8qy8V_c6oHg",
