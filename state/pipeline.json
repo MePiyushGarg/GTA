@@ -1,5 +1,5 @@
 {
-  "status": "WORKING",
+  "status": "RUNNING",
   "logs": [
     {
       "t": "2026-12-04T04:45:44Z",
@@ -312,6 +312,18 @@
       "agent": "pipeline",
       "level": "INFO",
       "msg": "run finished: 0 new clips, 0 errors"
+    },
+    {
+      "t": "2026-12-06T08:56:57Z",
+      "agent": "monitor",
+      "level": "INFO",
+      "msg": "0 GTA 6 targets (0 live). Ranked: none"
+    },
+    {
+      "t": "2026-12-06T08:56:58Z",
+      "agent": "pipeline",
+      "level": "INFO",
+      "msg": "run finished: 0 new clips, 0 errors"
     }
   ],
   "processed": [
@@ -328,8 +340,8 @@
   "live_cursor": {
     "YGnzZraR-Ok": 1571.621150970459
   },
-  "step": "starting",
-  "updated": "2026-12-06T08:56:55Z",
+  "step": "",
+  "updated": "2026-12-06T08:56:58Z",
   "channel_ids": {
     "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
     "@TechnoGamerzOfficial": "UCX8pnu3DYUnx8qy8V_c6oHg",
@@ -343,6 +355,7 @@
     "5CGToN1aFNw",
     "5IzJZJafIR8",
     "6InfNp70ElA",
+    "S3i8870VkNs",
     "UxgjGZih1Pk",
     "XEwWmbgITco",
     "YFQ9L8v8GNs",
@@ -444,9 +457,9 @@
     ]
   },
   "daily": {
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "quota": null,
     "count": 0
   },
-  "last_run": "2026-12-06T01:18:51Z"
+  "last_run": "2026-12-06T08:56:58Z"
 }
