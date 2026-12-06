@@ -1,5 +1,5 @@
 {
-  "status": "WORKING",
+  "status": "ERROR",
   "logs": [
     {
       "t": "2026-12-04T04:45:44Z",
@@ -354,6 +354,18 @@
       "agent": "edit",
       "level": "ERROR",
       "msg": "DownloadError: ERROR: [youtube] O6jY-HdOXos: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+    },
+    {
+      "t": "2026-12-06T17:41:58Z",
+      "agent": "edit",
+      "level": "ERROR",
+      "msg": "DownloadError: ERROR: [youtube] O6jY-HdOXos: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+    },
+    {
+      "t": "2026-12-06T17:41:58Z",
+      "agent": "pipeline",
+      "level": "INFO",
+      "msg": "run finished: 0 new clips, 5 errors"
     }
   ],
   "processed": [
@@ -371,8 +383,8 @@
     "YGnzZraR-Ok": 1571.621150970459,
     "O6jY-HdOXos": 3726.775214910507
   },
-  "step": "edit O6jY-HdOXos_1210",
-  "updated": "2026-12-06T17:41:00Z",
+  "step": "",
+  "updated": "2026-12-06T17:41:58Z",
   "channel_ids": {
     "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
     "@TechnoGamerzOfficial": "UCX8pnu3DYUnx8qy8V_c6oHg",
@@ -499,5 +511,5 @@
     "quota": null,
     "count": 0
   },
-  "last_run": "2026-12-06T08:56:58Z"
+  "last_run": "2026-12-06T17:41:58Z"
 }
