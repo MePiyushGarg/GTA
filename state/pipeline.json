@@ -390,6 +390,12 @@
       "agent": "review",
       "level": "INFO",
       "msg": "O6jY-HdOXos_3030 score 3/10: Low-action gameplay driving a truck through a security gate with mostly in-game dialogue and minimal streamer reaction, lacking chaos or a s"
+    },
+    {
+      "t": "2026-12-06T23:59:19Z",
+      "agent": "edit",
+      "level": "ERROR",
+      "msg": "RuntimeError: AI review failed, clip skipped: Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
     }
   ],
   "processed": [
@@ -407,8 +413,8 @@
     "YGnzZraR-Ok": 1571.621150970459,
     "O6jY-HdOXos": 3726.775214910507
   },
-  "step": "edit O6jY-HdOXos_990",
-  "updated": "2026-12-06T23:54:51Z",
+  "step": "edit O6jY-HdOXos_4050",
+  "updated": "2026-12-06T23:59:19Z",
   "channel_ids": {
     "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
     "@TechnoGamerzOfficial": "UCX8pnu3DYUnx8qy8V_c6oHg",
