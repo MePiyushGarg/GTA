@@ -330,6 +330,18 @@
       "agent": "monitor",
       "level": "INFO",
       "msg": "1 GTA 6 targets (1 live). Ranked: CarryisLive (14360)"
+    },
+    {
+      "t": "2026-12-06T17:38:13Z",
+      "agent": "edit",
+      "level": "ERROR",
+      "msg": "DownloadError: ERROR: [youtube] O6jY-HdOXos: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+    },
+    {
+      "t": "2026-12-06T17:39:07Z",
+      "agent": "edit",
+      "level": "ERROR",
+      "msg": "DownloadError: ERROR: [youtube] O6jY-HdOXos: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
     }
   ],
   "processed": [
@@ -347,8 +359,8 @@
     "YGnzZraR-Ok": 1571.621150970459,
     "O6jY-HdOXos": 3726.775214910507
   },
-  "step": "edit O6jY-HdOXos_0",
-  "updated": "2026-12-06T17:37:20Z",
+  "step": "edit O6jY-HdOXos_590",
+  "updated": "2026-12-06T17:39:07Z",
   "channel_ids": {
     "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
     "@TechnoGamerzOfficial": "UCX8pnu3DYUnx8qy8V_c6oHg",
