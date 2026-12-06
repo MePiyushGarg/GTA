@@ -384,6 +384,12 @@
       "agent": "review",
       "level": "INFO",
       "msg": "O6jY-HdOXos_6090 score 2/10: The clip consists entirely of menu browsing and slow walking around a resort pool while talking casually. There is no action, comedy, or eng"
+    },
+    {
+      "t": "2026-12-06T23:54:51Z",
+      "agent": "review",
+      "level": "INFO",
+      "msg": "O6jY-HdOXos_3030 score 3/10: Low-action gameplay driving a truck through a security gate with mostly in-game dialogue and minimal streamer reaction, lacking chaos or a s"
     }
   ],
   "processed": [
@@ -401,8 +407,8 @@
     "YGnzZraR-Ok": 1571.621150970459,
     "O6jY-HdOXos": 3726.775214910507
   },
-  "step": "edit O6jY-HdOXos_3030",
-  "updated": "2026-12-06T23:52:24Z",
+  "step": "edit O6jY-HdOXos_990",
+  "updated": "2026-12-06T23:54:51Z",
   "channel_ids": {
     "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
     "@TechnoGamerzOfficial": "UCX8pnu3DYUnx8qy8V_c6oHg",
@@ -520,6 +526,10 @@
       [
         6090,
         6135
+      ],
+      [
+        3030,
+        3075
       ]
     ]
   },
