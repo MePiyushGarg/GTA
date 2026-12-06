@@ -324,6 +324,12 @@
       "agent": "pipeline",
       "level": "INFO",
       "msg": "run finished: 0 new clips, 0 errors"
+    },
+    {
+      "t": "2026-12-06T17:34:49Z",
+      "agent": "monitor",
+      "level": "INFO",
+      "msg": "1 GTA 6 targets (1 live). Ranked: CarryisLive (14360)"
     }
   ],
   "processed": [
@@ -338,10 +344,11 @@
     "2IPRFlksDtE": 2
   },
   "live_cursor": {
-    "YGnzZraR-Ok": 1571.621150970459
+    "YGnzZraR-Ok": 1571.621150970459,
+    "O6jY-HdOXos": 3726.775214910507
   },
-  "step": "starting",
-  "updated": "2026-12-06T17:34:47Z",
+  "step": "edit O6jY-HdOXos_0",
+  "updated": "2026-12-06T17:37:20Z",
   "channel_ids": {
     "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
     "@TechnoGamerzOfficial": "UCX8pnu3DYUnx8qy8V_c6oHg",
@@ -363,7 +370,14 @@
     "oG2Fee420MA",
     "oGzY5wIbEvA"
   ],
-  "live": [],
+  "live": [
+    {
+      "video_id": "O6jY-HdOXos",
+      "creator": "CarryisLive",
+      "title": "MILLION DOLLAR AIRPORT HEIST 🤑 | GTA VI",
+      "viewers": 14360
+    }
+  ],
   "rejected": {
     "RUglDhbZ7S4": [
       [
