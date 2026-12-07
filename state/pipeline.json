@@ -420,6 +420,12 @@
       "agent": "edit",
       "level": "ERROR",
       "msg": "RuntimeError: AI review failed, clip skipped: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=120)"
+    },
+    {
+      "t": "2026-12-07T05:01:01Z",
+      "agent": "edit",
+      "level": "ERROR",
+      "msg": "RuntimeError: AI review failed, clip skipped: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=120)"
     }
   ],
   "processed": [
@@ -432,14 +438,14 @@
     "0yS6ivez3cs": 1,
     "YGnzZraR-Ok": 2,
     "2IPRFlksDtE": 2,
-    "O6jY-HdOXos": 1
+    "O6jY-HdOXos": 2
   },
   "live_cursor": {
     "YGnzZraR-Ok": 1571.621150970459,
     "O6jY-HdOXos": 3726.775214910507
   },
-  "step": "edit O6jY-HdOXos_990",
-  "updated": "2026-12-07T04:56:29Z",
+  "step": "scheduler",
+  "updated": "2026-12-07T05:01:01Z",
   "channel_ids": {
     "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
     "@TechnoGamerzOfficial": "UCX8pnu3DYUnx8qy8V_c6oHg",
