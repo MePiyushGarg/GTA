@@ -432,6 +432,12 @@
       "agent": "pipeline",
       "level": "INFO",
       "msg": "run finished: 0 new clips, 2 errors"
+    },
+    {
+      "t": "2026-12-07T16:06:33Z",
+      "agent": "monitor",
+      "level": "INFO",
+      "msg": "1 GTA 6 targets (0 live). Ranked: CarryisLive (719134)"
     }
   ],
   "processed": [
@@ -450,8 +456,8 @@
     "YGnzZraR-Ok": 1571.621150970459,
     "O6jY-HdOXos": 3726.775214910507
   },
-  "step": "starting",
-  "updated": "2026-12-07T16:06:29Z",
+  "step": "edit O6jY-HdOXos_2010",
+  "updated": "2026-12-07T16:12:17Z",
   "channel_ids": {
     "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
     "@TechnoGamerzOfficial": "UCX8pnu3DYUnx8qy8V_c6oHg",
@@ -462,9 +468,11 @@
   },
   "ignored": [
     "-IRvAZa9Oj4",
+    "2moaYBjGSKg",
     "5CGToN1aFNw",
     "5IzJZJafIR8",
     "6InfNp70ElA",
+    "KOzylYuhJzQ",
     "S3i8870VkNs",
     "UxgjGZih1Pk",
     "XEwWmbgITco",
