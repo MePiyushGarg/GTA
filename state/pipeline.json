@@ -1,5 +1,5 @@
 {
-  "status": "WORKING",
+  "status": "ERROR",
   "logs": [
     {
       "t": "2026-12-04T04:45:44Z",
@@ -402,6 +402,12 @@
       "agent": "review",
       "level": "INFO",
       "msg": "O6jY-HdOXos_4050 score 3/10: The clip shows an automated heist cutscene rather than active gameplay chaos, with promotional talk at the start and not actual GTA 6 gamepl"
+    },
+    {
+      "t": "2026-12-07T00:02:53Z",
+      "agent": "pipeline",
+      "level": "INFO",
+      "msg": "run finished: 0 new clips, 2 errors"
     }
   ],
   "processed": [
@@ -420,8 +426,8 @@
     "YGnzZraR-Ok": 1571.621150970459,
     "O6jY-HdOXos": 3726.775214910507
   },
-  "step": "scheduler",
-  "updated": "2026-12-07T00:02:52Z",
+  "step": "",
+  "updated": "2026-12-07T00:02:53Z",
   "channel_ids": {
     "@Mythpat": "UCx6F-rETGiz7xf_vkMmX2yQ",
     "@TechnoGamerzOfficial": "UCX8pnu3DYUnx8qy8V_c6oHg",
@@ -555,5 +561,5 @@
     "quota": null,
     "count": 0
   },
-  "last_run": "2026-12-06T17:41:58Z"
+  "last_run": "2026-12-07T00:02:53Z"
 }
